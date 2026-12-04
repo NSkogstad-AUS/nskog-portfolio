@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 const redisUrl = process.env.UPSTASH_REDIS_REST_URL ?? process.env.UPSTASH_REDIS_URL;
 const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN ?? process.env.UPSTASH_REDIS_TOKEN;
 const VIEW_KEY = "profile:view-count";
+const isRedisConfigured = Boolean(redisUrl && redisToken);
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -49,18 +50,26 @@ async function fetchRedis<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export async function POST() {
+  if (!isRedisConfigured) {
+    return NextResponse.json({ total: 0 }, { status: 200, headers: noStoreHeaders });
+  }
+
   try {
     const data = await fetchRedis<{ result: number }>(`incr/${encodeURIComponent(VIEW_KEY)}`, {
       method: "POST",
     });
     return NextResponse.json({ total: data.result }, { status: 200, headers: noStoreHeaders });
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Unknown error";
-    return NextResponse.json({ error: message }, { status: 500, headers: noStoreHeaders });
+    console.error("profile-views increment failed", err);
+    return NextResponse.json({ total: 0 }, { status: 200, headers: noStoreHeaders });
   }
 }
 
 export async function GET() {
+  if (!isRedisConfigured) {
+    return NextResponse.json({ total: 0 }, { status: 200, headers: noStoreHeaders });
+  }
+
   try {
     const data = await fetchRedis<{ result: string | number | null }>(
       `get/${encodeURIComponent(VIEW_KEY)}`
@@ -76,7 +85,7 @@ export async function GET() {
       { status: 200, headers: noStoreHeaders }
     );
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Unknown error";
-    return NextResponse.json({ error: message }, { status: 500, headers: noStoreHeaders });
+    console.error("profile-views read failed", err);
+    return NextResponse.json({ total: 0 }, { status: 200, headers: noStoreHeaders });
   }
 }

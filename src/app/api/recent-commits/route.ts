@@ -20,6 +20,14 @@ export async function GET(req: Request) {
     );
   } catch (error) {
     console.error("recent-commits fetch failed", error);
-    return NextResponse.json({ error: "Failed to fetch recent commits" }, { status: 500 });
+    return NextResponse.json(
+      { commits: [] },
+      {
+        status: 200,
+        headers: {
+          "cache-control": "public, max-age=60, stale-while-revalidate=300",
+        },
+      }
+    );
   }
 }

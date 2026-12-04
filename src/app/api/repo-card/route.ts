@@ -22,6 +22,14 @@ export async function GET(req: Request) {
     });
   } catch (error) {
     console.error("repo-card fetch failed", error);
-    return NextResponse.json({ error: "Failed to fetch repo data" }, { status: 500 });
+    return NextResponse.json(
+      { error: "Failed to fetch repo data" },
+      {
+        status: 200,
+        headers: {
+          "cache-control": "private, max-age=60, stale-while-revalidate=300",
+        },
+      }
+    );
   }
 }

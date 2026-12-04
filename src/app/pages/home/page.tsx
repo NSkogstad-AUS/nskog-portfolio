@@ -66,6 +66,27 @@ const pinImages = [
 const expEntries: ExpEntry[] = [
   {
     kind: "experience",
+    company: "Antler",
+    role: "Incoming Founder in Residence (AU17)",
+    period: "Incoming",
+    bullets: [],
+    logo: "/assets/lg-antler.png",
+  },
+  {
+    kind: "experience",
+    company: "CSL – AI and Advanced Analytics Team",
+    role: "Software Engineer Intern",
+    period: "Jul 2026",
+    bullets: [
+      "Engineered agentic AI tools to automate bioprocess data analysis and reporting, saving scientists 3–4 hours per report.",
+      "Developed Python/FastAPI services and React interfaces for AI-driven exploration and visualisation in VPS environments.",
+      "Partnered with 30 research and automation teams to translate scientific requirements into scalable analysis workflows.",
+      "Delivered company-wide AI reporting tools used by 5,000+ employees to streamline scientific analysis and report creation.",
+    ],
+    logo: "/assets/lg-csl.jpg",
+  },
+  {
+    kind: "experience",
     company: "Aden",
     role: "Open Source Developer",
     period: "Feb 2026 – Present",
@@ -647,7 +668,11 @@ export default function HomePage() {
               
               <div className="card3__timeline">
                 <div className="card3__dot">
-                  <img src={item.logo ?? "/logos/default.png"} alt="" />
+                  {item.logo ? (
+                    <img src={item.logo} alt="" />
+                  ) : (
+                    <i className="bi bi-building" aria-hidden="true" />
+                  )}
                 </div>
               </div>
               <div className="card3__body">
@@ -673,14 +698,16 @@ export default function HomePage() {
                     </>
                   )}
                 </div>
-                <ul className="card3__bullets">
-                  {item.bullets
-                  .map((b) => b.trim())
-                  .filter(Boolean)
-                  .map((b, i) => (
-                    <li key={`${key}-b-${i}`}>{b}</li>
-                  ))}
-                </ul>
+                {item.bullets.length > 0 && (
+                  <ul className="card3__bullets">
+                    {item.bullets
+                      .map((b) => b.trim())
+                      .filter(Boolean)
+                      .map((b, i) => (
+                        <li key={`${key}-b-${i}`}>{b}</li>
+                      ))}
+                  </ul>
+                )}
               </div>
             </article>
           );

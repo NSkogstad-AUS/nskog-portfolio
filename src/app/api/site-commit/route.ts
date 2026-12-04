@@ -16,6 +16,14 @@ export async function GET() {
     );
   } catch (error) {
     console.error("site-commit fetch failed", error);
-    return NextResponse.json({ error: "Failed to fetch site commit" }, { status: 500 });
+    return NextResponse.json(
+      { commit: null },
+      {
+        status: 200,
+        headers: {
+          "cache-control": "public, max-age=60, stale-while-revalidate=300",
+        },
+      }
+    );
   }
 }
