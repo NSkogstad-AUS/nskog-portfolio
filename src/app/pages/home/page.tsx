@@ -97,7 +97,18 @@ const expEntries: ExpEntry[] = [
   },
   {
     kind: "experience",
-    company: "CISSA",
+    company: "Aerospace and Rocket Engineering Society (ARES)",
+    role: "Software Engineer / Chassis Engineer",
+    period: "Jan 2026",
+    bullets: [
+      "Built a C++ avionics telemetry decoder with CRC checks, sequence tracking and timestamped logs for bench testing.",
+      "Built Python ground-station tools to plot sensor data, flag stale readings and replay recorded sessions for fault diagnosis.",
+    ],
+    logo: "/assets/lg-ares.jpg",
+  },
+  {
+    kind: "experience",
+    company: "Computing and Information Systems Students Association",
     role: "Industry Officer",
     period: "Mar 2025 – Present",
     bullets: [
