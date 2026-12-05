@@ -178,7 +178,7 @@ const educationEntries: EduEntry[] = [
     kind: "edu",
     school: "University of Melbourne",
     program: "Master of Software Engineering (Artificial Intelligence)",
-    period: "2025 – Present",
+    period: "2026 – Present",
     bullets: [
       "Focused on artificial intelligence, with study spanning how modern AI systems are built, evaluated, and applied within real software engineering workflows.",
     ],
