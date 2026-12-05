@@ -173,6 +173,8 @@ export const projects: ProjectEntry[] = [
     title: "Nori Website",
     summary: "The public website for Nori, a product for focused beta tests and on-page feedback.",
     customDescription: "Nori's product website: beta testing without the busywork, with an interactive demo and early-access signup.",
+    previewVideo: "/assets/pm-nori.mp4",
+    previewPoster: "/assets/pm-nori-poster.jpg",
     context:
       "The website for Nori, a beta-testing product that helps teams gather feedback on the exact page a tester is using. It introduces a simple workflow: set a test goal, share a link, and review feedback with its context.",
     approach:
@@ -206,6 +208,8 @@ export const projects: ProjectEntry[] = [
     title: "Nori Dashboard",
     summary: "The product dashboard for Nori's beta-testing and contextual feedback workflow.",
     customDescription: "The Nori product dashboard, bringing focused beta tests and contextual feedback into one workspace.",
+    previewVideo: "/assets/pm-nori-dashboard.mp4",
+    previewPoster: "/assets/pm-nori-dashboard-poster.jpg",
     context:
       "The dashboard side of Nori, a product for focused beta tests and feedback left directly on a page. This project is separate from Nori's public-facing website.",
     approach:
