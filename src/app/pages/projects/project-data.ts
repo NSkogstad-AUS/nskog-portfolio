@@ -165,143 +165,64 @@ export const projects: ProjectEntry[] = [
     ],
   },
   {
-    slug: "ai-security-gateway",
+    slug: "nori-website",
     owner: "NSkogstad-AUS",
-    repo: "nskog-ai-security-gateway",
-    title: "AI Security Gateway",
-    summary:
-      "Security gateway for AI agents that validates tool calls, enforces policy, logs events, and exposes an operations console.",
-    customDescription:
-      "TypeScript AI security gateway with Fastify interception APIs, OPA policy support, append-only event logging, and a Next.js console.",
+    repo: "nori-website",
+    title: "Nori Website",
+    summary: "The public website for Nori, a product for focused beta tests and on-page feedback.",
+    customDescription: "Nori's product website: beta testing without the busywork, with an interactive demo and early-access signup.",
     context:
-      "Built to make AI-agent tool usage auditable instead of opaque. The gateway sits in front of tool calls, validates arguments, applies policy decisions, and keeps a traceable event history for approvals, denials, and executions.",
+      "The website for Nori, a beta-testing product that helps teams gather feedback on the exact page a tester is using. It introduces a simple workflow: set a test goal, share a link, and review feedback with its context.",
     approach:
-      "I structured it as a pnpm monorepo with a Fastify gateway, Next.js console, shared schemas, connector registry, policy engines, Postgres event log, and Splunk exporter. The operations console surfaces queues, timelines, policy traces, connector inventory, and live event trends so security decisions can be reviewed after the fact.",
+      "An interactive demo lets visitors try leaving feedback directly on a page. The site explains the testing workflow, separates planned features from the current experience, and offers an early-access signup.",
     fallback: {
-      name: "nskog-ai-security-gateway",
-      fullName: "NSkogstad-AUS/nskog-ai-security-gateway",
+      name: "nori-website",
+      fullName: "NSkogstad-AUS/nori-website",
       stars: 0,
-      description:
-        "Security gateway for AI agents with tool-call validation, OPA policy enforcement, event logging, and an operations console.",
+      description: "Nori's public website for focused beta tests and contextual feedback.",
       contributors: [],
     },
-    tags: ["AI security", "fastify", "next.js", "OPA", "postgresSQL", "splunk"],
+    tags: ["Product website", "Beta testing", "Interactive demo"],
     timeline: "2026",
-    role: "Full-stack Engineer",
-    stack: [
-      "TypeScript",
-      "Fastify",
-      "Next.js",
-      "PostgreSQL",
-      "Open Policy Agent",
-      "Splunk HEC",
-      "pnpm",
-    ],
+    role: "Website Development",
+    stack: [],
     highlights: [
-      "Intercepts AI-agent tool calls, validates arguments with shared schemas, and returns structured allow, deny, or approval-required decisions.",
-      "Records each decision phase in an append-only event log so approvals, policy evaluations, denials, and executions can be traced by correlation ID.",
-      "Includes a console for queue review, policy trace inspection, connector inventory, KPI cards, timelines, and live event streaming.",
+      "Interactive demo: lets visitors try leaving feedback on a page.",
+      "Product walkthrough: explains the goal, tester link, and feedback review workflow.",
+      "Early access: gives visitors a way to join the Nori waitlist.",
     ],
-    learnings: [
-      "AI guardrails are easier to trust when every policy decision has a durable trace and a human-readable reason path.",
-      "Connector schemas and risk tiers make security controls more maintainable than hard-coding rules per tool call.",
-      "A lightweight operations console can turn an enforcement layer into something teams can actually inspect and operate.",
-    ],
+    learnings: [],
     links: [
-      {
-        label: "GitHub Repo",
-        href: "https://github.com/NSkogstad-AUS/nskog-ai-security-gateway",
-        icon: "github",
-      },
+      { label: "Visit Nori", href: "https://withnori.co/", icon: "box-arrow-up-right" },
+      { label: "GitHub Repo", href: "https://github.com/NSkogstad-AUS/nori-website", icon: "github" },
     ],
   },
   {
-    slug: "nskog-weave",
+    slug: "nori-dashboard",
     owner: "NSkogstad-AUS",
-    repo: "nskog-weave",
-    title: "Weave",
-    summary:
-      "AI-powered canvas workspace for simplifying, sorting, ordering, and explaining messy information.",
-    customDescription:
-      "Interactive AI canvas that helps turn scattered data into clearer, sorted, ordered, and explained outputs.",
+    repo: "nori-implementation",
+    title: "Nori Dashboard",
+    summary: "The product dashboard for Nori's beta-testing and contextual feedback workflow.",
+    customDescription: "The Nori product dashboard, bringing focused beta tests and contextual feedback into one workspace.",
     context:
-      "Built around the idea that data cleanup and sensemaking should happen in a usable workspace, not only through a prompt box. The project uses AI to help simplify, sort, order, and explain information while keeping the work visible on a canvas.",
+      "The dashboard side of Nori, a product for focused beta tests and feedback left directly on a page. This project is separate from Nori's public-facing website.",
     approach:
-      "I focused the product around an interactive canvas so users can arrange information spatially, ask AI to clarify or restructure it, and keep the transformed outputs close to the source material. The goal is a workflow that feels more like shaping data than sending one-off chat requests.",
+      "The product workflow centers on setting a test goal, sharing a link with testers, and reviewing their feedback alongside its page context.",
     fallback: {
-      name: "nskog-weave",
-      fullName: "NSkogstad-AUS/nskog-weave",
+      name: "nori-implementation",
+      fullName: "NSkogstad-AUS/nori-implementation",
       stars: 0,
-      description:
-        "AI canvas workspace for simplifying, sorting, ordering, and explaining messy information.",
+      description: "The product dashboard for Nori's focused beta-testing workflow.",
       contributors: [],
     },
-    tags: ["AI", "canvas", "data tooling", "workflow", "productivity"],
+    tags: ["Dashboard", "Beta testing", "Contextual feedback"],
     timeline: "2026",
-    role: "Full-stack Engineer",
-    stack: ["AI", "Interactive Canvas", "Data Workflows", "TypeScript"],
-    highlights: [
-      "Uses AI to simplify, sort, order, and explain information from a more visual workspace.",
-      "Centers the workflow on a usable canvas so source data and transformed outputs can stay visible together.",
-      "Explores a more structured alternative to prompt-only data sensemaking for messy information.",
-    ],
-    learnings: [
-      "Canvas-based interfaces work best when AI output remains anchored to visible source material.",
-      "Data simplification tools need clear ordering and explanation affordances, not just generated summaries.",
-      "A visual workflow can make AI transformations easier to review than a linear chat transcript.",
-    ],
+    role: "Dashboard Development",
+    stack: [],
+    highlights: [],
+    learnings: [],
     links: [
-      {
-        label: "GitHub Repo",
-        href: "https://github.com/NSkogstad-AUS/nskog-weave",
-        icon: "github",
-      },
-    ],
-  },
-  {
-    slug: "blackline-forensics",
-    owner: "NSkogstad-AUS",
-    repo: "Blackline-AI-Forensic-Tool-for-Detecting-Deepfake-and-Synthetic-Media",
-    title: "Blackline Forensics",
-    summary: "Deepfake detection portal built with FastAPI + PyTorch for a client brief.",
-    customDescription: "A machine learning deep-fake website developed in a team of 5 for a client",
-    context:
-      "Built with a small team to give investigators a place to upload suspect media and get authenticity scores. I owned the backend scaffolding, wired the model runner, and paired with the front-end to surface inference results cleanly.",
-    approach:
-      "Prototyped an ingestion API in FastAPI, packaged the model runtime with Docker, and stitched in a signed S3 flow plus PostgreSQL audit trail so we could safely persist artifacts. The web front-end was kept intentionally simple so the team could focus on reliability and handoff docs.",
-    fallback: {
-      name: "Blackline-AI-Forensic-Tool-for-Detecting-Deepfake-and-Synthetic-Media",
-      fullName: "NSkogstad-AUS/Blackline-AI-Forensic-Tool-for-Detecting-Deepfake-and-Synthetic-Media",
-      stars: 1,
-      description: "Weighs the soul of incoming HTTP requests to stop AI crawlers",
-      contributors: [],
-    },
-    images: [
-      {
-        src: "/assets/sh-blackline.png",
-        alt: "Blackline Forensics interface preview",
-      },
-    ],
-    tags: ["fastAPI", "postgresSQL", "AWS integration", "pytorch", "docker", "ML"],
-    timeline: "2024",
-    role: "Full-stack & ML Engineer",
-    stack: ["FastAPI", "PyTorch", "PostgreSQL", "AWS S3", "Docker", "React"],
-    highlights: [
-      "Hooked a FastAPI ingestion endpoint to a PyTorch model runner with pre/post-processing to keep detection scores stable.",
-      "Added an audit trail with Postgres plus signed S3 asset storage so client uploads stayed isolated and traceable.",
-      "Packaged the dev stack with docker-compose and a short handoff guide so the rest of the team could iterate faster.",
-    ],
-    learnings: [
-      "Balancing GPU-heavy inference with predictable API latency by shaping payload sizes and timeouts.",
-      "Keeping ML-heavy repos maintainable with typed Pydantic schemas and background task runners.",
-      "Small UX touches (job states, retry affordances) make even technical dashboards feel trustworthy to non-engineers.",
-    ],
-    links: [
-      {
-        label: "GitHub Repo",
-        href: "https://github.com/NSkogstad-AUS/Blackline-AI-Forensic-Tool-for-Detecting-Deepfake-and-Synthetic-Media",
-        icon: "github",
-      },
+      { label: "GitHub Repo", href: "https://github.com/NSkogstad-AUS/nori-implementation", icon: "github" },
     ],
   },
   {
@@ -389,100 +310,7 @@ export const projects: ProjectEntry[] = [
       { label: "GitHub Repo", href: "https://github.com/NSkogstad-AUS/nskog-portfolio", icon: "github" },
     ],
   },
-  {
-    slug: "noval-ai-website",
-    owner: "NSkogstad-AUS",
-    repo: "nskog-saas-novalai",
-    title: "Noval AI Website",
-    summary: "AI-themed marketing site for Noval AI built in React/Node with a private GitHub repo.",
-    customDescription:
-      "Modern, AI-themed website for Noval AI with product messaging, feature highlights, and contact flow.",
-    context:
-      "Built to give Noval AI a sleek, credible front door for businesses and individuals exploring AI tooling. The focus was on clear messaging, confident visuals, and quick scanning of capabilities.",
-    approach:
-      "Mapped out the hero, feature bands, and CTA flow, then built a front-end-only React site with reusable sections and a responsive layout. Subtle motion and glow accents keep the page feeling futuristic without burying the copy.",
-    fallback: {
-      name: "nskog-saas-novalai",
-      fullName: "NSkogstad-AUS/nskog-saas-novalai",
-      stars: 1,
-      description:
-        "Modern, AI-themed website for Noval AI with product messaging, feature highlights, and contact flow.",
-      contributors: [],
-    },
-    images: [
-      {
-        src: "/assets/sh-nv1-home.png",
-        alt: "Noval AI homepage hero section",
-      },
-      {
-        src: "/assets/sh-nv2-explore.png",
-        alt: "Noval AI feature exploration section",
-      },
-      {
-        src: "/assets/sh-nv3-contact.png",
-        alt: "Noval AI contact section",
-      },
-    ],
-    tags: ["react", "node.js", "typescript", "frontend", "freelance", "AI"],
-    timeline: "2024",
-    role: "Front-end Engineer",
-    stack: ["React", "Node.js", "TypeScript"],
-    highlights: [
-      "Designed a hero + feature narrative that makes the AI offering easy to scan for new visitors.",
-      "Built modular sections so new offerings and case studies can be dropped in quickly.",
-      "Focused on polish with gradients, glow accents, and restrained motion for a high-tech feel.",
-    ],
-    learnings: [
-      "AI products benefit from clear, concrete outcomes more than generic buzzwords.",
-      "Keeping visuals bold but minimal helps enterprise buyers focus on the message.",
-      "Reusable section patterns speed up iteration when marketing copy shifts.",
-    ],
-    links: [
-      {
-        label: "Private GitHub Repo",
-        href: "https://github.com/NSkogstad-AUS/nskog-saas-novalai",
-        icon: "github",
-      },
-    ],
-  },
-  {
-    slug: "rust-rtp-gui",
-    owner: "NSkogstad-AUS",
-    repo: "urt_gui_app",
-    title: "Rust RTP Video GUI",
-    summary: "Desktop GUI that glues gstreamer RTP playback with a tidy control panel for robotics streams.",
-    customDescription:
-      "Rust eframe/egui desktop app with label and buttons to view Mac camera, play RTP H.264 stream, and update label from UDP notifs.",
-    context:
-      "Quickly view RTP H.264 camera feeds and monitor stream health with a single binary that ops teammates could run without wrestling with CLI flags.",
-    approach:
-      "Used eframe/egui for a native-feeling panel, wired gstreamer pipeline controls, and added small UDP listeners to surface stream events. Everything ships as one Rust binary so setup is painless.",
-    fallback: {
-      name: "urt_gui_app",
-      fullName: "NSkogstad-AUS/urt_gui_app",
-      stars: 1,
-      description:
-        "Rust eframe/egui desktop app with label and buttons to view Mac camera, play RTP H.264 stream, and update label from UDP notifs.",
-      contributors: [],
-    },
-    tags: ["rust", "egui", "gstreamer", "rtp", "sockets", "communication"],
-    timeline: "2024",
-    role: "Systems Engineer",
-    stack: ["Rust", "eframe/egui", "gstreamer", "RTP", "UDP"],
-    highlights: [
-      "Wrapped gstreamer pipeline start/stop in a safe UI so teammates could restart streams quickly.",
-      "Built a tiny UDP listener to surface stream events directly in the panel.",
-      "Bundled everything into a single binary for macOS so no one had to juggle dependencies.",
-    ],
-    learnings: [
-      "GStreamer pipelines are brittle without guardrails—reset paths and surface errors fast.",
-      "Rust's type system kept the UI and pipeline state in sync, preventing awkward edge cases.",
-      "Small ergonomics (auto-reconnect, inline status) matter a ton for robotics operators.",
-    ],
-    links: [
-      { label: "GitHub Repo", href: "https://github.com/NSkogstad-AUS/urt_gui_app", icon: "github" },
-    ],
-  }
+
 ];
 
 export const findProject = (slug?: string) => {
