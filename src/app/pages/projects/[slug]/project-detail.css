@@ -38,7 +38,7 @@
 }
 
 .project-detail__breadcrumb {
-  font-family: "IBM Plex Mono", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
   color: var(--text-subtle, #657088);
   font-size: 0.95rem;
 }
@@ -67,7 +67,7 @@
   gap: 0.75rem;
   margin: 0.35rem 0 0.6rem;
   color: var(--text-subtle, #657088);
-  font-family: "IBM Plex Mono", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
 }
 
 .project-detail__meta-item {
@@ -100,7 +100,7 @@
   border-radius: 8px;
   background: var(--tag-bg, #e9eef5);
   border: 1px solid var(--tag-border, #c5ccd8);
-  font-family: "IBM Plex Mono", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
   color: var(--text-primary, #55607a);
   font-size: 0.9rem;
 }
@@ -164,7 +164,7 @@
   margin-top: 0.4rem;
   font-size: 0.85rem;
   color: var(--text-subtle, #657088);
-  font-family: "IBM Plex Mono", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
 }
 
 .project-detail__section h2,
@@ -213,7 +213,7 @@
 
 .project-detail__actions--top {
   position: sticky;
-  top: 72px;
+  top: var(--navbar-clearance, 92px);
   z-index: 5;
   align-self: flex-start;
   justify-content: flex-start;
@@ -247,7 +247,7 @@
 .project-detail__sticky-back {
   align-self: flex-start;
   position: sticky;
-  top: 72px;
+  top: var(--navbar-clearance, 92px);
   z-index: 6;
   transform: translate(0, 0);
   transition: transform 260ms ease, box-shadow 260ms ease;

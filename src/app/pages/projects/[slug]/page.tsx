@@ -1,8 +1,8 @@
 import "../project.css";
 import "./project-detail.css";
 import { notFound } from "next/navigation";
-import { Link } from "next-view-transitions";
 import { ProjectCardShowcase } from "../ProjectCardShowcase";
+import { ProjectRepositoryStats, ProjectVideoPreview } from "../ProjectVideoPreview";
 import { StickyBackButton } from "../StickyBackButton";
 import { ProjectImageGallery } from "../ProjectImageGallery";
 import { findProject, projects } from "../project-data";
@@ -34,18 +34,21 @@ export default async function ProjectDetailPage({
         <div
           className={`project-detail__header-card project-detail__header-card--${project.slug}`}
         >
-          <ProjectCardShowcase
+          {(project.previewVideo || project.previewImage) ? (
+            <ProjectVideoPreview src={project.previewVideo} image={project.previewImage} poster={project.previewPoster} title={project.title} />
+          ) : <ProjectCardShowcase
             owner={project.owner}
             repo={project.repo}
             customDescription={project.customDescription}
             fallback={project.fallback}
             transitionKey={project.slug}
             alwaysTransitionName
-          />
+          />}
         </div>
 
         <div className="project-detail__heading-block">
           <h1>{project.title}</h1>
+          {(project.previewVideo || project.previewImage) && <ProjectRepositoryStats owner={project.owner} repo={project.repo} fallback={project.fallback} />}
           <div className="project-detail__meta-row">
             <span className="project-detail__meta-item">
               <i className="bi bi-calendar-event" aria-hidden="true" /> {project.timeline}
@@ -86,7 +89,7 @@ export default async function ProjectDetailPage({
           </article>
         ) : null}
 
-        <article className="project-detail__section">
+        {project.highlights.length > 0 && <article className="project-detail__section">
           <h3>Key Features</h3>
           <ul className="project-detail__list">
             {project.highlights.map((item, idx) => (
@@ -96,16 +99,25 @@ export default async function ProjectDetailPage({
               </li>
             ))}
           </ul>
-        </article>
+        </article>}
 
-        <article className="project-detail__section">
+        {project.learnings.length > 0 && <article className="project-detail__section">
           <h3>Learnings</h3>
           <ul className="project-detail__list">
             {project.learnings.map((item, idx) => (
               <li key={`${project.slug}-learning-${idx}`}>{item}</li>
             ))}
           </ul>
-        </article>
+        </article>}
+
+        <div className="project-detail__actions project-detail__actions--bottom">
+          {links.map((link) => (
+            <a key={link.href} className="project-detail__button project-detail__button--ghost" href={link.href} target="_blank" rel="noopener noreferrer">
+              {link.icon && <i className={`bi bi-${link.icon}`} aria-hidden="true" />}
+              {link.label}
+            </a>
+          ))}
+        </div>
 
         <StatusBar />
       </div>
