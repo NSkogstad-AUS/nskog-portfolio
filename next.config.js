@@ -31,6 +31,11 @@ const nextConfig = {
     root: __dirname,
   },
   trailingSlash: true,
+  async rewrites() {
+    return [
+      { source: "/drive-portfolio/", destination: "/drive-portfolio/index.html" },
+    ];
+  },
   images: { unoptimized: true }, // important if you use next/image
   env: {
     NEXT_PUBLIC_SITE_COMMIT_REF: siteCommitRef,

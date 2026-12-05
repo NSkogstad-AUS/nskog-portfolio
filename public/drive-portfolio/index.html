@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Drive-through portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/index-C2P-Jlm5.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CzR-kl8s.css">
+  <script type="module" src="./embed.js"></script>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<header id="hud" hidden>
+  <div class="brand"><span id="brand-name"></span><small id="brand-tag"></small></div>
+  <div class="hud-right">
+    <nav id="chips" aria-label="Portfolio areas"></nav>
+    <div class="tools">
+      <button id="btn-graphics" aria-label="Graphics quality: Auto. Switch to Eco" title="Change graphics quality">Graphics: Auto</button>
+      <button id="btn-view" aria-label="Swing the camera round" title="Swing view (Q / E)">View ↻</button>
+      <button id="btn-time" aria-label="Change time of day" title="Time of day">Day</button>
+      <button id="btn-sound" aria-label="Sound on or off" title="Sound">Sound on</button>
+    </div>
+  </div>
+</header>
+
+<canvas id="minimap" width="132" height="132" hidden aria-hidden="true"></canvas>
+<div id="boost" hidden><span>Boost</span><i><b id="boost-fill"></b></i></div>
+<div id="hint" hidden></div>
+
+<aside id="panel" role="region" aria-labelledby="panel-title" hidden>
+  <div class="panel-actions">
+    <span class="panel-reading-status">Driving paused</span>
+    <button id="panel-maximize" aria-label="Maximize page" aria-expanded="false" title="Maximize page">
+      <svg class="icon-maximize" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>
+      <svg class="icon-restore" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v5H3m13-5v5h5M3 16h5v5m13-5h-5v5"/></svg>
+    </button>
+    <button id="panel-close" aria-label="Close page" title="Close page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+  </div>
+  <nav id="panel-tabs" role="tablist" aria-label="Portfolio pages"><span id="panel-tab-indicator" aria-hidden="true"></span></nav>
+  <div class="panel-content" id="panel-content">
+  <div id="panel-page">
+  <span class="eyebrow" id="panel-eyebrow"></span>
+  <h2 id="panel-title"></h2>
+  <p id="panel-blurb"></p>
+  <ul id="panel-items"></ul>
+  </div>
+  </div>
+</aside>
+
+<div id="touch" hidden>
+  <div id="stick"><div id="stick-knob"></div></div>
+  <div class="touch-buttons">
+    <button id="btn-reset" aria-label="Reset car">↺</button>
+    <button id="btn-jump" class="mid">Jump</button>
+    <button id="btn-boost" class="mid">Boost</button>
+    <button id="btn-brake">Brake</button>
+  </div>
+</div>
+
+<div id="intro">
+  <div class="intro-card">
+    <h1 id="intro-title"></h1>
+    <p id="intro-tag"></p>
+    <p class="controls desktop-only"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows to drive · <kbd>Space</kbd> brake<br /><kbd>Shift</kbd> boost · <kbd>F</kbd> jump · <kbd>H</kbd> horn · <kbd>R</kbd> reset<br /><kbd>Q</kbd><kbd>E</kbd> swing view · scroll to zoom</p>
+    <p class="controls touch-only">Use the stick to drive. Pinch to zoom. Park in a glowing ring to open that area.</p>
+    <div id="progress" role="progressbar" aria-label="Loading"><b id="progress-fill"></b></div>
+    <p id="progress-label">Starting up…</p>
+    <button id="start" hidden>Start driving</button>
+  </div>
+</div>
+
+</body>
+</html>
