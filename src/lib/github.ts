@@ -313,6 +313,8 @@ export async function getSiteCommit(): Promise<SiteCommit | null> {
     next: { revalidate: 300 },
   });
 
+  // 422 = SHA not on GitHub yet (unpushed local commit)
+  if (res.status === 422) return null;
   if (!res.ok) {
     throw new Error(`Site commit fetch failed (${res.status})`);
   }
