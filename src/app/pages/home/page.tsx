@@ -119,7 +119,7 @@ const expEntries: ExpEntry[] = [
   },
   {
     kind: "experience",
-    company: "Google Developer Student Clubs",
+    company: "Google Developer Student Clubs - The University of Melbourne",
     role: "Event Officer / Front-End Software Engineer",
     period: "Jan 2025 – Jun 2025",
     bullets: [
@@ -134,8 +134,8 @@ const expEntries: ExpEntry[] = [
     role: "Back-End Software Engineer",
     period: "Jan 2025 – Jun 2025",
     bullets: [
-      "Documented software designs and contributed to tech reports for internal and external stakeholders.",
-      "Developed and tested software components for a humanoid robotics project, focusing on control algorithms and system integration.",
+      "Built CubeSat telemetry tools to decode sensor packets, validate checksums and log spacecraft health data.",
+      "Developed a predictive ML pipeline using joint and IMU data to forecast robot motion and flag anomalies.",
     ],
     logo: "/assets/lg-msp.png",
   },
@@ -145,8 +145,8 @@ const expEntries: ExpEntry[] = [
     role: "Back-End Software Engineer",
     period: "Aug 2024 – Apr 2025",
     bullets: [
-      "Designed and iterated on robust hardware architectures for competitive robotics systems.",
-      "Developed and optimised back-end software solutions to enhance team performance and efficiency.",
+      "Engineered and iterated on robot hardware architectures, balancing reliability and speed for competition play.",
+      "Developed and optimised back-end robot control software, improving consistency across competition matches.",
     ],
     logo: "/assets/lg-emu5.png",
   },
@@ -156,8 +156,8 @@ const expEntries: ExpEntry[] = [
     role: "Full Stack Software Engineer",
     period: "Apr 2024 – Mar 2025",
     bullets: [
-      "Helped in development of seamless operation and performance optimisation of the rover.",
-      "Contributed to full-stack development, integrating front-end interfaces with back-end architecture.",
+      "Built full-stack rover operator tooling, integrating front-end control interfaces with back-end systems.",
+      "Optimised rover software performance to keep operation smooth and reliable during testing.",
     ],
     logo: "/assets/lg-urt.jpg",
   },
