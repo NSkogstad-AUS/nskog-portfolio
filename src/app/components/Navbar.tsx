@@ -125,7 +125,7 @@ export function Navbar() {
         <ul className="navbar__links">
           {(navData.links as NavLink[]).map((item) => (
             <li key={item.href}>
-              <Link href={item.href}>{item.label}</Link>
+              <Link href={item.href} aria-current={pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href)) ? "page" : undefined}>{item.label}</Link>
             </li>
           ))}
         </ul>
