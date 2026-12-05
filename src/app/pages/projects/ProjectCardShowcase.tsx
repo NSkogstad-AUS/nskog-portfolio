@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useRepoCard } from "./useRepoCard";
 import type { RepoCardContributor, RepoCardData } from "./project-data";
 
 type ProjectCardShowcaseProps = {
@@ -22,37 +22,10 @@ export function ProjectCardShowcase({
   transitionKey,
   disableContributorLinks = false,
 }: ProjectCardShowcaseProps) {
-  const [data, setData] = useState<RepoCardData>(fallback);
+  const data = useRepoCard(owner, repo, fallback);
 
   const formatRepoLabel = (value: string) =>
     value.replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim();
-
-  useEffect(() => {
-    let cancelled = false;
-    const load = async () => {
-      try {
-        const res = await fetch(
-          `/api/repo-card?owner=${encodeURIComponent(owner)}&repo=${encodeURIComponent(repo)}`
-        );
-        if (!res.ok) return;
-        const json = await res.json();
-        const expectedFullName = `${owner}/${repo}`.toLowerCase();
-        if (
-          typeof json?.fullName === "string" &&
-          json.fullName.toLowerCase() !== expectedFullName
-        ) {
-          return;
-        }
-        if (!cancelled) setData((prev) => ({ ...prev, ...json }));
-      } catch (err) {
-        console.warn("repo card fetch failed", err);
-      }
-    };
-    load();
-    return () => {
-      cancelled = true;
-    };
-  }, [owner, repo]);
 
   const shouldApply = alwaysTransitionName || Boolean(transitionKey);
   const transitionModifier = transitionKey ?? "default";
@@ -60,22 +33,16 @@ export function ProjectCardShowcase({
     shouldApply ? ` project-card--transition-${transitionModifier}` : ""
   }`;
 
-  const contributors: RepoCardContributor[] = data.contributors?.length
-    ? data.contributors
-    : [
-        {
-          login: owner,
-          avatar: `https://github.com/${owner}.png?size=96`,
-          profileUrl: `https://github.com/${owner}`,
-        },
-    ];
+  const contributors: RepoCardContributor[] = data.contributors ?? [];
 
   const repoName = data.name ?? repo;
   const repoLabel = formatRepoLabel(repoName);
   const footerMetricValue = data.footerMetricValue;
   const footerMetricLabel = data.footerMetricLabel;
-  const showFooterMetric = footerMetricValue != null && Boolean(footerMetricLabel);
-  const showAvatars = !data.hideFooterAvatars && !showFooterMetric;
+  const contributorCount = footerMetricValue ?? contributors.length;
+  const showContributors = contributorCount > 10;
+  const showFooterMetric = showContributors && footerMetricValue != null && Boolean(footerMetricLabel);
+  const showAvatars = showContributors && !data.hideFooterAvatars && !showFooterMetric;
 
   return (
     <div className={cardClassName}>
@@ -86,10 +53,12 @@ export function ProjectCardShowcase({
             <span className="project-card__dot project-card__dot--yellow" />
             <span className="project-card__dot project-card__dot--green" />
           </div>
-          <div className="project-card__stats">
-            <span>{data.stars != null ? data.stars.toLocaleString() : "—"}</span>
-            <i className="bi bi-star-fill" aria-hidden="true" />
-          </div>
+          {data.stars > 10 && (
+            <div className="project-card__stats">
+              <span>{data.stars.toLocaleString()}</span>
+              <i className="bi bi-star-fill" aria-hidden="true" />
+            </div>
+          )}
         </div>
         <div className="project-card__title">
           <span className="project-card__org">{owner}</span>
@@ -104,7 +73,7 @@ export function ProjectCardShowcase({
         {customDescription ?? data.description ?? "A neat little project fresh out of the oven."}
       </p>
 
-      <div className="project-card__footer">
+      {showContributors && <div className="project-card__footer">
         {showAvatars ? (
           <div className="project-card__avatars">
             {contributors.map((contributor, i) => (
@@ -142,13 +111,11 @@ export function ProjectCardShowcase({
             <>
               {footerMetricValue.toLocaleString()} {footerMetricLabel}
             </>
-          ) : data.contributors?.length ? (
-            `${data.contributors.length} Contributors`
           ) : (
-            "Contributors"
+            `${contributorCount.toLocaleString()} Contributors`
           )}
         </span>
-      </div>
+      </div>}
     </div>
   );
 }
