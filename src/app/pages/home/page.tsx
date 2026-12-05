@@ -16,7 +16,10 @@ import {
   type ThemeName,
 } from "@/app/theme";
 import { StatusBar } from "@/app/components/StatusBar";
+import { DrivePortfolioCard } from "./DrivePortfolioCard";
+import { useCareerMotion } from "./useCareerMotion";
 import { ProjectCardShowcase } from "../projects/ProjectCardShowcase";
+import { ProjectRepositoryStats, ProjectVideoPreview } from "../projects/ProjectVideoPreview";
 import type { RepoCardData } from "../projects/project-data";
 import { findProject } from "../projects/project-data";
 
@@ -205,6 +208,9 @@ type FeaturedProject = {
   title: string;
   customDescription: string;
   fallback: RepoCardData;
+  previewVideo?: string;
+  previewImage?: string;
+  previewPoster?: string;
   tags: string[];
 };
 
@@ -214,6 +220,9 @@ const featuredProjects: FeaturedProject[] = [
     owner: "aden-hive",
     repo: "hive",
     title: "Hive",
+    previewVideo: findProject("aden-hive")?.previewVideo,
+    previewImage: findProject("aden-hive")?.previewImage,
+    previewPoster: findProject("aden-hive")?.previewPoster,
     customDescription:
       "Outcome-driven agent framework from Aden for building adaptive multi-agent systems with human-in-the-loop controls.",
     fallback: {
@@ -733,17 +742,22 @@ export default function HomePage() {
             href={`/pages/projects/#${project.slug}`}
           >
             <div className="card4__project__showcase">
-              <ProjectCardShowcase
+              {(project.previewVideo || project.previewImage) ? (
+                <ProjectVideoPreview src={project.previewVideo} image={project.previewImage} poster={project.previewPoster} title={project.title} />
+              ) : <ProjectCardShowcase
                 owner={project.owner}
                 repo={project.repo}
                 customDescription={project.customDescription}
                 fallback={project.fallback}
                 transitionKey={project.slug}
                 disableContributorLinks
-              />
+              />}
             </div>
             <div className="card4__project_explain">
-              <h1>{project.title}</h1>
+              <div className="card4__heading">
+                <h1>{project.title}</h1>
+                {(project.previewVideo || project.previewImage) && <ProjectRepositoryStats owner={project.owner} repo={project.repo} fallback={project.fallback} />}
+              </div>
               <p>{(findProject(project.slug)?.context ?? project.customDescription) || ""}</p>
               <div className="card4__tags">
                 <i className="bi bi-tag" aria-hidden="true" />
