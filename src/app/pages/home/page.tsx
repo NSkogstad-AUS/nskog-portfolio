@@ -233,21 +233,23 @@ const featuredProjects: FeaturedProject[] = [
     tags: ["AI", "YC Startup", "Agentic AI", "Open Source"],
   },
   {
-    slug: "lyra-airtable-clone",
+    slug: "nori-website",
     owner: "NSkogstad-AUS",
-    repo: "nskog-lyra-airtable_clone",
-    title: "Airtable Clone",
+    repo: "nori-website",
+    title: "Nori Website",
+    previewVideo: findProject("nori-website")?.previewVideo,
+    previewImage: findProject("nori-website")?.previewImage,
+    previewPoster: findProject("nori-website")?.previewPoster,
     customDescription:
-      "Full-stack Airtable clone with Google authentication, saved grid views, and virtualized large-table performance.",
+      "Nori's product website: beta testing without the busywork, with an interactive demo and early-access signup.",
     fallback: {
-      name: "nskog-lyra-airtable_clone",
-      fullName: "NSkogstad-AUS/nskog-lyra-airtable_clone",
+      name: "nori-website",
+      fullName: "NSkogstad-AUS/nori-website",
       stars: 0,
-      description:
-        "Full-stack Airtable clone with Google authentication, saved grid views, and virtualized large-table performance.",
+      description: "Nori's public website for focused beta tests and contextual feedback.",
       contributors: [],
     },
-    tags: ["tables", "saas", "next.js", "postgres"],
+    tags: ["Product website", "Beta testing", "Interactive demo"],
   },
 ];
 
