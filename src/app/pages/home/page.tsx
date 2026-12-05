@@ -28,8 +28,6 @@ type BaseEntry = {
   bullets: string[];
   logo?: string;
   tag?: string;
-  acronym?: string;
-  fullName?: string;
 };
 type ExpEntry = BaseEntry & { kind: "experience"; company: string; role: string };
 type EduEntry  = BaseEntry & { kind: "edu"; school: string; program: string };
@@ -105,12 +103,10 @@ const expEntries: ExpEntry[] = [
     role: "Industry Officer",
     period: "Mar 2025 – Present",
     bullets: [
-      "Led communications with key industry partners, including Atlassian, Xero, and EY, strengthening relationships and securing opportunities for members.",
-      "Planned and executed workshops and panels, driving student involvement in career development activities within a team of 90+ members.",
+      "Managed partnerships with Atlassian, Xero and EY, securing sponsorship and career opportunities for members.",
+      "Planned and ran industry workshops and panels connecting students with employers, within a 90+ member team.",
     ],
     logo: "/assets/lg-cissa.png",
-    acronym: "CISSA",
-    fullName: "Computing and Information Systems Students Association",
   },
   {
     kind: "experience",
@@ -118,12 +114,10 @@ const expEntries: ExpEntry[] = [
     role: "Event Officer / Front-End Software Engineer",
     period: "Jan 2025 – Jun 2025",
     bullets: [
-      "Built responsive event pages with tools like NodeJS, React, Javascript, Typescript, improving discoverability and sign-ups.",
-      "Organised and managed technical workshops, hackathons, and speaker events to foster learning within the student community.",
+      "Built responsive event pages with React, TypeScript and Node.js, improving event discoverability and sign-ups.",
+      "Organised technical workshops, hackathons and speaker events, growing hands-on learning across the community.",
     ],
     logo: "/assets/lg-gdsc.png",
-    acronym: "Google DSC",
-    fullName: "Google Developer Student Clubs - The University of Melbourne",
   },
   {
     kind: "experience",
@@ -164,12 +158,10 @@ const expEntries: ExpEntry[] = [
     role: "Chassis Engineer / Front-End Software Engineer / Budget Officer",
     period: "Jan 2024 – Nov 2024",
     bullets: [
-      "Designed and optimised chassis components using advanced CAD tools for high-performance vehicles.",
-      "Developed Python-based tools to automate chassis design calculations and performance analysis, integrating CAD outputs and test data to support faster, data-driven design decisions.",
+      "Built a multithreaded C++ CAN decoder with timestamp alignment and anomaly detection for vehicle telemetry.",
+      "Tested laminate flexural strength and chassis torsional stiffness, comparing load–deflection results with FEA predictions.",
     ],
     logo: "/assets/lg-mur.jpg",
-    acronym: "MUR Motorsports",
-    fullName: "Melbourne University Racing Motorsports",
   },
 ];
 
@@ -449,12 +441,6 @@ function renderTimelineEntry(item: ExpEntry | EduEntry) {
       ? `${item.kind}-${item.period}-${item.program ?? item.school}`
       : `${item.kind}-${item.period}-${item.company}`;
 
-  const hasAcronym = item.kind === "experience" && item.acronym && item.fullName;
-  const displayName =
-    item.kind === "experience"
-      ? item.acronym ?? item.company
-      : item.school;
-
   return (
     <article className="card3__entry" key={key}>
 
@@ -471,14 +457,8 @@ function renderTimelineEntry(item: ExpEntry | EduEntry) {
         <div className="card3__meta">
           {item.kind === "experience" ? (
             <>
-              <div className={`card3__name${hasAcronym ? " has-acronym" : ""}`}>
-                <span className="card3__company">{displayName}</span>
-                {hasAcronym && (
-                  <>
-                    <span aria-hidden className="card3__dots">···</span>
-                    <span className="card3__full">{item.fullName}</span>
-                  </>
-                )}
+              <div className="card3__name">
+                <span className="card3__company">{item.company}</span>
               </div>
               <div className="card3__role">{item.role}</div>
             </>

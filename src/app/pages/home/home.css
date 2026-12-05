@@ -407,38 +407,6 @@
   color: var(--text-strong);
   gap: 0.35rem;
 }
-.card3__dots {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transform: translateY(1px);
-  height: 14px;
-  padding: 0 8px;
-  line-height: 1;
-  letter-spacing: -0.1rem;
-  border: 1px solid var(--text-primary);
-  border-radius: 6px;
-}
-.card3__full {
-  opacity: 0;
-  max-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  transition: opacity 150ms ease, max-width 150ms ease;
-}
-.card3__dots:hover {
-  opacity: 1;
-  border-color: rgba(var(--accent-primary-rgb, 244, 139, 102), 0.9);
-  background: rgba(var(--accent-primary-rgb, 244, 139, 102), 0.08);
-  color: var(--accent-primary);
-}
-
-.card3__dots:hover + .card3__full,
-.card3__dots:focus-visible + .card3__full {
-  opacity: 1;
-  max-width: 100%;
-}
-
 .card3__role { 
   margin: 0;
   grid-column: 1;
@@ -449,7 +417,6 @@
 .card3__bullets { 
   margin: 0;
   padding-left: 1.05rem;
-  max-width: 75ch;
   color: var(--text-primary);
   font-size: 0.95rem;
   line-height: 1.7;
