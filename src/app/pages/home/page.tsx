@@ -578,15 +578,13 @@ export default function HomePage() {
       <div className="hero">
         <div className="card">
           <h1>Hey! I'm Nicolai Skogstad</h1>
-          <p>I'm currently studying a Masters of SWE @ <a className="card__link" href="https://www.unimelb.edu.au/" target="_blank" rel="noopener noreferrer">University of Melbourne</a>.
-             I've written software that is trusted by {""}
-             <a className="card__link" href="https://murmotorsports.eng.unimelb.edu.au/" target="_blank" rel="noopener noreferrer">MUR Motorsports</a>,{" "}
-             <a className="card__link" href="https://www.linkedin.com/company/team-emu5/about/" target="_blank" rel="noopener noreferrer">EMU5 Robotics</a>,{" "}
-             <a className="card__link" href="https://www.facebook.com/unimelbrover/" target="_blank" rel="noopener noreferrer">Unimelb Rover Team</a>, and the{" "}
-             <a className="card__link" href="https://www.melbournespace.com.au/" target="_blank" rel="noopener noreferrer">Melbourne Space Program</a>.{" "}
-             Seeing code I wrote actually help people at scale is what keeps me building.
-             Currently building <a className="card__link" href="https://noval-tech.netlify.app/" target="_blank" rel="noopener noreferrer">Noval</a>,
-            a startup based on making AI easy, reliable, and convenient for local businesses.</p>
+          <p>I've written software that is trusted by{" "}
+             <a className="card__link" href="https://murmotorsports.eng.unimelb.edu.au/" target="_blank" rel="noopener noreferrer"><strong>MUR Motorsports</strong></a>,{" "}
+             <a className="card__link" href="https://www.linkedin.com/company/team-emu5/about/" target="_blank" rel="noopener noreferrer"><strong>EMU5 Robotics</strong></a>,{" "}
+             <a className="card__link" href="https://www.facebook.com/unimelbrover/" target="_blank" rel="noopener noreferrer"><strong>Unimelb Rover Team</strong></a>, and the{" "}
+             <a className="card__link" href="https://www.melbournespace.com.au/" target="_blank" rel="noopener noreferrer"><strong>Melbourne Space Program</strong></a>.{" "}
+             Previously an intern @ <a className="card__link" href="https://www.csl.com/" target="_blank" rel="noopener noreferrer">CSL</a>, building AI automation for biotech research workflows used by 9,000+ employees.{" "}
+             I'm currently building @ <a className="card__link" href="https://www.antler.co/" target="_blank" rel="noopener noreferrer">Antler</a>, as a founder in residence in the AU17 residency batch.</p>
         </div>
         <BounceCards
           className="hero__bounce"

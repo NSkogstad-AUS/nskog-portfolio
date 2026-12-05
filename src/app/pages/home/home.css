@@ -53,18 +53,21 @@
 
 .card h1 {
   margin: 0 0 0.75rem;
-  letter-spacing: 0.05em;
-  font-size: 2rem;
-  font-weight: 700;
-  font-family: "IBM Plex Mono", system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.035em;
+  font-size: clamp(2rem, 3.5vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.15;
+  font-family: var(--font-sans);
   color: var(--text-strong);
 }
 
 .card p {
   margin: 0;
-  font-size: 1.15rem;
-  font-family: "IBM Plex Mono", system-ui, -apple-system, sans-serif;
-  line-height: 1.8;
+  font-size: 1.125rem;
+  font-family: var(--font-sans);
+  line-height: 1.75;
+  max-width: 62ch;
+  text-wrap: pretty;
   color: var(--text-primary);
 }
 /* OUR INTRO CARD */
@@ -147,7 +150,7 @@
 
 /* OUR LINKS CARD */
 .card2 {
-  font-family: "IBM Plex Mono", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
   background: #ffffff00;
   border-style: sold;
   border-color: aqua;
@@ -489,7 +492,7 @@
 
   display: flex;
   gap: 1rem;
-  font-family: "IBM Plex Mono", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
   box-sizing: border-box;
   transform: translateX(30px);
 }
@@ -626,7 +629,7 @@
   flex-direction: column;
   gap: 0;
   overflow: hidden;
-  font-family: "IBM Plex Mono", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
   transform-origin: center;
   transform: translateZ(0);
   transition:
@@ -669,7 +672,7 @@
   flex-direction: column;
   gap: 0.75rem;
   border: 1px solid rgba(255, 255, 255, 0.06);
-  font-family: "IBM Plex Mono", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
 }
 .card4__project:hover .project-card {
   transform: none;
@@ -853,7 +856,7 @@
 }
 .card4__project_explain h1{
   color: var(--text-strong);
-  font-weight: 800;
+  font-weight: 700;
   margin-bottom: auto;
   font-size: 20px;
   transition: color 200ms ease;
@@ -881,7 +884,7 @@
 .card4__project_explain p {
   margin-top: 0.4rem;
   color: var(--text-strong);
-  font-weight: 200;
+  font-weight: 400;
   font-size: 15px;
   line-height: 1.5;
   display: -webkit-box;
@@ -966,7 +969,7 @@
   grid-template-rows: auto auto 1fr auto;
   gap: 0.85rem;
   color: var(--text-strong);
-  font-family: "IBM Plex Mono", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
 }
 
 .theme-card__header {
@@ -995,7 +998,7 @@
   border-radius: 8px;
   padding: 0.3rem 0.3rem;
   cursor: pointer;
-  font-weight: 300;
+  font-weight: 400;
   font-size: 0.85rem;
   letter-spacing: 0.01em;
   transition: all 160ms ease;
@@ -1049,7 +1052,7 @@
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  font-weight: 100;
+  font-weight: 400;
   font-size: 14;
   color: var(--text-primary);
   margin-top: 0.15rem;
@@ -1116,7 +1119,7 @@
   justify-content: flex-start;
   gap: 0.75rem;
   padding: 1rem;
-  font-family: "IBM Plex Mono", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
 }
 
 .book-card__header {
@@ -1134,7 +1137,7 @@
 
 .book-card__explanation {
   color: var(--text-primary);
-  font-weight: 200;
+  font-weight: 400;
   line-height: 1.4;
 }
 
@@ -1173,7 +1176,7 @@
   padding: 1rem;
   border-radius: 12px;
   background-color: var(--surface-raised);
-  font-family: "IBM Plex Mono", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
 }
 
 .pin-card__header {
@@ -1238,7 +1241,7 @@
   border-radius: 12px;
   padding: 1rem;
   color: var(--text-strong);
-  font-family: "IBM Plex Mono", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
 }
 
 .location-card__header {
@@ -1302,7 +1305,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-weight: 300;
+  font-weight: 400;
   font-size: 15;
   color: var(--text-primary);
 }
@@ -1344,7 +1347,7 @@
   color: var(--text-primary);
   letter-spacing: 0.01em;
   font-size: 0.95rem;
-  font-family: "IBM Plex Mono", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
 }
 
 .commits-card__head {
