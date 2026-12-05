@@ -28,6 +28,9 @@ export type ProjectEntry = {
   context: string;
   approach: string;
   fallback: RepoCardData;
+  previewVideo?: string;
+  previewImage?: string;
+  previewPoster?: string;
   images?: ProjectImage[];
   tags: string[];
   timeline: string;
@@ -50,6 +53,8 @@ export const projects: ProjectEntry[] = [
     owner: "aden-hive",
     repo: "hive",
     title: "Hive",
+    previewVideo: "/assets/pm-hive.mp4",
+    previewPoster: "/assets/pm-hive-poster.jpg",
     summary: "Outcome-driven agent framework for building, running, and evolving autonomous AI worker systems.",
     customDescription:
       "Outcome-driven agent framework from Aden for building adaptive multi-agent systems with human-in-the-loop controls.",
