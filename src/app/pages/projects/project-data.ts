@@ -97,6 +97,8 @@ export const projects: ProjectEntry[] = [
     owner: "NSkogstad-AUS",
     repo: "nskog-lyra-airtable_clone",
     title: "Airtable Clone",
+    previewVideo: "/assets/pm-airtable.mp4",
+    previewPoster: "/assets/pm-airtable-poster.jpg",
     summary:
       "Airtable-style data platform with Google auth, saved grid views, and virtualized performance up to 1,000,000 records.",
     customDescription:
