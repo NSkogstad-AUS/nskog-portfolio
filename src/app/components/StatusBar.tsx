@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type StatusBarProps = {
   time?: string;
@@ -13,9 +13,32 @@ type SiteCommitData = {
 };
 
 export function StatusBar({ time }: StatusBarProps) {
+  const barRef = useRef<HTMLDivElement>(null);
   const [localTime, setLocalTime] = useState("");
   const [viewCount, setViewCount] = useState<number | null>(null);
   const [siteCommit, setSiteCommit] = useState<SiteCommitData | null>(null);
+
+  useEffect(() => {
+    const bar = barRef.current;
+    if (!bar) return;
+
+    // Keep the navbar aligned with the footer's page-specific layout.
+    const syncWidth = () => {
+      const bounds = bar.getBoundingClientRect();
+      document.documentElement.style.setProperty("--site-bar-width", `${bounds.width}px`);
+      document.documentElement.style.setProperty("--site-bar-offset-x", `${bounds.left + bounds.width / 2 - window.innerWidth / 2}px`);
+    };
+    syncWidth();
+    const observer = new ResizeObserver(syncWidth);
+    observer.observe(bar);
+    window.addEventListener("resize", syncWidth, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", syncWidth);
+      document.documentElement.style.removeProperty("--site-bar-width");
+      document.documentElement.style.removeProperty("--site-bar-offset-x");
+    };
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -99,7 +122,7 @@ export function StatusBar({ time }: StatusBarProps) {
   };
 
   return (
-    <div className="status-bar">
+    <div ref={barRef} className="status-bar">
       <div className="status-bar__group status-bar__group--left">
         <span className="status-bar__copy">© {new Date().getFullYear()} Nicolai Skogstad</span>
       </div>
