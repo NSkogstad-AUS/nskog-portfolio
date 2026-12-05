@@ -494,11 +494,10 @@ function renderTimelineEntry(item: ExpEntry | EduEntry) {
 
 function CareerSection({ id, icon, title, list }: { id: string; icon: string; title: string; list: (ExpEntry | EduEntry)[] }) {
   const [expanded, setExpanded] = useState(false);
-  const motion = useCareerMotion({ expanded, onAutoExpand: () => setExpanded(true) });
+  const motion = useCareerMotion({ expanded });
   const hasMore = list.length > 2;
   const toggle = () => {
     motion.prepareTransition();
-    if (expanded) motion.pauseAutoExpansion();
     setExpanded(value => !value);
   };
 

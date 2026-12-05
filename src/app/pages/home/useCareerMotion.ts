@@ -4,20 +4,14 @@ import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
 
 type CareerMotionOptions = {
   expanded: boolean;
-  onAutoExpand: () => void;
 };
 
-export function useCareerMotion({ expanded, onAutoExpand }: CareerMotionOptions) {
+export function useCareerMotion({ expanded }: CareerMotionOptions) {
   const panelRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const previewRef = useRef<HTMLDivElement>(null);
   const fromHeightRef = useRef<number | null>(null);
   const animationsRef = useRef<Animation[]>([]);
-  const autoExpandedRef = useRef(false);
-  const expandCallbackRef = useRef(onAutoExpand);
-
-  useLayoutEffect(() => { expandCallbackRef.current = onAutoExpand; });
-
   const prepareTransition = useCallback(() => {
     const panel = panelRef.current;
     const content = contentRef.current;
@@ -27,8 +21,6 @@ export function useCareerMotion({ expanded, onAutoExpand }: CareerMotionOptions)
     animationsRef.current.forEach(animation => animation.cancel());
     animationsRef.current = [];
   }, []);
-
-  const pauseAutoExpansion = useCallback(() => { autoExpandedRef.current = true; }, []);
 
   useLayoutEffect(() => {
     const panel = panelRef.current;
@@ -47,30 +39,6 @@ export function useCareerMotion({ expanded, onAutoExpand }: CareerMotionOptions)
       animationsRef.current.push(animation);
     }
   }, [expanded]);
-
-  useEffect(() => {
-    if (expanded) return;
-    // Start from the first scroll, so a refresh's scroll restoration only sets the baseline.
-    let lastTop: number | null = null;
-    let frame = 0;
-    const onScroll = () => {
-      if (autoExpandedRef.current || frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        const rect = previewRef.current?.getBoundingClientRect();
-        if (!rect) return;
-        const movingDown = lastTop !== null && rect.top < lastTop - 1;
-        lastTop = rect.top;
-        if (!movingDown || rect.top > innerHeight * 0.82 || rect.bottom < 80) return;
-        autoExpandedRef.current = true;
-        prepareTransition();
-        expandCallbackRef.current();
-      });
-    };
-    // Capture also covers the site's body scroller, without reacting to nested scrolls.
-    window.addEventListener("scroll", onScroll, { passive: true, capture: true });
-    return () => { window.removeEventListener("scroll", onScroll, true); cancelAnimationFrame(frame); };
-  }, [expanded, prepareTransition]);
 
   useLayoutEffect(() => {
     const entries = previewRef.current?.querySelectorAll<HTMLElement>(".card3__entry");
@@ -93,5 +61,5 @@ export function useCareerMotion({ expanded, onAutoExpand }: CareerMotionOptions)
     animationsRef.current.forEach(animation => animation.cancel());
   }, []);
 
-  return { panelRef, contentRef, previewRef, prepareTransition, pauseAutoExpansion };
+  return { panelRef, contentRef, previewRef, prepareTransition };
 }
