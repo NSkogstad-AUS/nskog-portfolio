@@ -1,6 +1,12 @@
 @import "./components/navbar.css";
 @import "./pages/home/home.css";
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap");
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/dm-sans-latin.woff2") format("woff2");
+}
 /* stylelint-disable at-rule-no-unknown */
 @tailwind base;
 @tailwind components;
@@ -61,10 +67,11 @@ body::-webkit-scrollbar {
 }
 
 :root {
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color-scheme: light;
-  --page-bg: rgba(239, 241, 245, 1);
-  --surface-raised: #eff1f5;
-  --surface-card: #f9fafb;
+  --page-bg: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-card: #fafafa;
   --surface-accent: #a9b4c0;
   --surface-contrast: #1c2331;
   --text-strong: #3f455c;
@@ -72,9 +79,9 @@ body::-webkit-scrollbar {
   --text-muted: #667085;
   --text-subtle: #6b7280;
   --text-contrast: #e5e7eb;
-  --border-soft: #ccd0da;
-  --border-strong: rgba(186, 193, 206, 0.8);
-  --border-faint: rgba(229, 231, 235, 0.5);
+  --border-soft: #e5e5e5;
+  --border-strong: #d4d4d4;
+  --border-faint: rgba(229, 229, 229, 0.5);
   --tag-bg: rgba(0, 0, 0, 0.04);
   --tag-border: rgba(0, 0, 0, 0.08);
   --panel-faint: #d3d9e8;
@@ -124,13 +131,24 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100vh;
-  background: var(--page-bg, rgba(239, 241, 245, 1));
+  background: var(--page-bg, #ffffff);
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: stretch;
   color: var(--text-primary, #000000);
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+code, pre, kbd, samp {
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
 }
 
 html::before {
@@ -197,7 +215,7 @@ main {
   grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 0.75rem;
-  font-family: "IBM Plex Mono", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
   color: var(--text-strong);
 }
 
@@ -276,7 +294,7 @@ main {
 }
 
 .status-bar__commit {
-  font-family: "IBM Plex Mono", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
