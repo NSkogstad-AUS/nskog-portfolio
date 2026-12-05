@@ -565,10 +565,6 @@
   view-transition-name: project-shell-aden-hive;
 }
 
-.card4__project--nskog-portfolio {
-  view-transition-name: project-shell-nskog-portfolio;
-}
-
 .card4__project--ps4-dashboard {
   view-transition-name: project-shell-ps4-dashboard;
 }
@@ -591,10 +587,6 @@
 
 .project-card--transition-aden-hive {
   view-transition-name: project-card-aden-hive;
-}
-
-.project-card--transition-nskog-portfolio {
-  view-transition-name: project-card-nskog-portfolio;
 }
 
 .project-card--transition-ps4-dashboard {

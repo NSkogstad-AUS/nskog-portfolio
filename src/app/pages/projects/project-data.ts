@@ -231,45 +231,6 @@ export const projects: ProjectEntry[] = [
       { label: "GitHub Repo", href: "https://github.com/NSkogstad-AUS/nori-implementation", icon: "github" },
     ],
   },
-  {
-    slug: "nskog-portfolio",
-    owner: "NSkogstad-AUS",
-    repo: "nskog-portfolio",
-    title: "Personal Portfolio",
-    summary: "Card-first Next.js portfolio with GitHub activity, theme toggles, and little product UI experiments.",
-    customDescription:
-      "A personal portfolio for personal/professional purposes, outlining experience, education, and a personal blog",
-    context:
-      "This site is my playground for shipping polished UI quickly. I wanted one place that could flex between showcasing work, dropping notes, and experimenting with motion + theming.",
-    approach:
-      "Leaned on a card grid to keep content scannable, piped in GitHub data for recent commits, and built a theme/accent system that persists to localStorage. MapLibre drives the location card, while custom panels cover experience, education, and contact flows.",
-    fallback: {
-      name: "nskog-portfolio",
-      fullName: "NSkogstad-AUS/nskog-portfolio",
-      stars: 1,
-      description:
-        "A personal portfolio for personal/professional purposes, outlining experience, education, and a personal blog",
-      contributors: [],
-    },
-    tags: ["next.js", "react", "typescript", "javascript", "node.js", "tailwind"],
-    timeline: "2025",
-    role: "Designer & Engineer",
-    stack: ["Next.js", "React", "TypeScript", "Tailwind", "MapLibre"],
-    highlights: [
-      "Built GitHub-backed repo and commit cards with graceful fallbacks so the page stays fast without API calls.",
-      "Theme + accent palette persists locally and syncs across cards for a cohesive feel.",
-      "Status bar, map card, and bouncing photo stack keep the page playful without sacrificing clarity.",
-    ],
-    learnings: [
-      "Strong defaults matter; writing fallbacks first made the API integrations safer.",
-      "Little animations (view transitions, bounce cards) go a long way in making static content feel alive.",
-      "Documenting layout tokens early meant later sections stayed consistent without rewrites.",
-    ],
-    links: [
-      { label: "Live Site", href: "https://nskog-portfolio.vercel.app/", icon: "box-arrow-up-right" },
-      { label: "GitHub Repo", href: "https://github.com/NSkogstad-AUS/nskog-portfolio", icon: "github" },
-    ],
-  },
 
 ];
 
