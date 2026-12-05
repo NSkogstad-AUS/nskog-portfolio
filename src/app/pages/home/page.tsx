@@ -196,10 +196,6 @@ const educationEntries: EduEntry[] = [
   },
 ];
 
-const tabs = [
-  { key: "experience", label: "Experience", list: expEntries },
-  { key: "edu", label: "Education", list: educationEntries },
-] as const;
 
 type FeaturedProject = {
   slug: string;
@@ -447,17 +443,122 @@ function RecentCommitsCard({ username = DEFAULT_GITHUB_USER }: { username?: stri
   );
 }
 
+function renderTimelineEntry(item: ExpEntry | EduEntry) {
+  const key =
+    item.kind === "edu"
+      ? `${item.kind}-${item.period}-${item.program ?? item.school}`
+      : `${item.kind}-${item.period}-${item.company}`;
+
+  const hasAcronym = item.kind === "experience" && item.acronym && item.fullName;
+  const displayName =
+    item.kind === "experience"
+      ? item.acronym ?? item.company
+      : item.school;
+
+  return (
+    <article className="card3__entry" key={key}>
+
+      <div className="card3__timeline">
+        <div className="card3__dot">
+          {item.logo ? (
+            <img src={item.logo} alt="" />
+          ) : (
+            <i className="bi bi-building" aria-hidden="true" />
+          )}
+        </div>
+      </div>
+      <div className="card3__body">
+        <div className="card3__meta">
+          {item.kind === "experience" ? (
+            <>
+              <div className={`card3__name${hasAcronym ? " has-acronym" : ""}`}>
+                <span className="card3__company">{displayName}</span>
+                {hasAcronym && (
+                  <>
+                    <span aria-hidden className="card3__dots">···</span>
+                    <span className="card3__full">{item.fullName}</span>
+                  </>
+                )}
+              </div>
+              <div className="card3__role">{item.role}</div>
+            </>
+          ) : (
+            <>
+              <div className="card3__company">{item.school}</div>
+              <div className="card3__role">{item.program}</div>
+            </>
+          )}
+          <div className="card3__period">{item.period}</div>
+        </div>
+        {item.bullets.length > 0 && (
+          <ul className="card3__bullets">
+            {item.bullets
+              .map((b) => b.trim())
+              .filter(Boolean)
+              .map((b, i) => (
+                <li key={`${key}-b-${i}`}>{b}</li>
+              ))}
+          </ul>
+        )}
+      </div>
+    </article>
+  );
+}
+
+function CareerSection({ id, icon, title, list }: { id: string; icon: string; title: string; list: (ExpEntry | EduEntry)[] }) {
+  const [expanded, setExpanded] = useState(false);
+  const motion = useCareerMotion({ expanded, onAutoExpand: () => setExpanded(true) });
+  const hasMore = list.length > 2;
+  const toggle = () => {
+    motion.prepareTransition();
+    if (expanded) motion.pauseAutoExpansion();
+    setExpanded(value => !value);
+  };
+
+  return (
+    <>
+      <div className="card4">
+        <i className={`bi ${icon}`} aria-hidden="true" />
+        <p id={`${id}-title`}>{title}</p>
+        {hasMore && (
+          <button className="card4__viewall" type="button" aria-expanded={expanded} aria-controls={id} onClick={toggle}>
+            <span>{expanded ? "Show less" : "View all"}</span>
+            <i className={`bi bi-chevron-${expanded ? "up" : "down"}`} aria-hidden="true" />
+          </button>
+        )}
+      </div>
+
+    <section className="card3" aria-labelledby={`${id}-title`}>
+      <div id={id} ref={motion.panelRef} className="card3__panel">
+        <div ref={motion.contentRef} className="card3__panel-content">
+          {list.slice(0, 2).map(renderTimelineEntry)}
+          {hasMore && (
+            <div className={`card3__disclosure${expanded ? " is-open" : ""}`}>
+              <div ref={motion.previewRef} className={`card3__more${expanded ? " is-open" : ""}`} aria-hidden={!expanded}>
+                <div className="card3__more-inner">
+                  {list.slice(2).map(renderTimelineEntry)}
+                </div>
+              </div>
+              <button className="card3__expand" type="button" aria-expanded={expanded} aria-controls={id} onClick={toggle}>
+                {expanded ? "Show less" : "Expand to see all"}
+                <i className={`bi bi-chevron-${expanded ? "up" : "down"}`} aria-hidden="true" />
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+    </>
+  );
+}
+
 export default function HomePage() {
-  const [activeTab, setActiveTab] = useState<"experience" | "edu">("experience");
-  const [collapsed, setCollapsed] = useState(true);
   const [activeTheme, setActiveTheme] = useState<ThemeName>(DEFAULT_THEME);
   const [accentIndex, setAccentIndex] = useState(DEFAULT_ACCENT_INDEX);
   const [bgEffectEnabled, setBgEffectEnabled] = useState(false);
   const [themePrefsLoaded, setThemePrefsLoaded] = useState(false);
   const [melbourneTime, setMelbourneTime] = useState("");
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
-  const activeList = tabs.find(t => t.key === activeTab)!.list;
-  const showActive = !collapsed;
   const accentStyle = { "--accent": accentSwatches[accentIndex].color } as CSSProperties;
   const maptilerKey = process.env.NEXT_PUBLIC_MAPTILER_KEY || MAPTILER_FALLBACK_KEY;
 
@@ -500,11 +601,6 @@ export default function HomePage() {
     };
     localStorage.setItem(THEME_STORAGE_KEY, JSON.stringify(payload));
   }, [activeTheme, accentIndex, bgEffectEnabled, themePrefsLoaded]);
-
-  const handleTabClick = (key: "experience" | "edu") => {
-    setActiveTab(key);
-    setCollapsed(false);
-  };
 
   useEffect(() => {
     const updateTime = () => {
@@ -573,6 +669,7 @@ export default function HomePage() {
     };
   }, [maptilerKey]);
   
+
   return (
     <section className="page page--center">
       <div className="hero">
@@ -628,98 +725,8 @@ export default function HomePage() {
         </a>
       </div>
 
-      <div className="card3">
-        <div className="card3__header">
-          <div className="card3__tabs">
-            <button
-              className={`card3__tab${showActive && activeTab === "experience" ? " is-active" : ""}`}
-              onClick={() => handleTabClick("experience")}
-            >
-              Experience
-            </button>
-            <button
-              className={`card3__tab${showActive && activeTab === "edu" ? " is-active" : ""}`}
-              onClick={() => handleTabClick("edu")}
-            >
-              Education
-            </button>
-
-          <button
-            className={`card3__toggle${collapsed ? " is-collapsed" : ""}`}
-            onClick={() => setCollapsed(v => !v)}
-            aria-expanded={collapsed ? "false" : "true"}
-            aria-label={collapsed ? "Expand panel" : "Collapse panel"}
-            type="button"
-          >
-            {collapsed ? "+" : "–"}
-          </button>
-          </div>
-        </div>
-      </div>
-
-      <div className={`card3__panel${collapsed ? " is-collapsed" : " is-open"}`} aria-hidden={collapsed}>
-        {activeList.map((item) => {
-          const key =
-            item.kind === "edu"
-              ? `${item.kind}-${item.period}-${item.program ?? item.school}`
-              : `${item.kind}-${item.period}-${item.company}`;
-
-          const hasAcronym = item.kind === "experience" && item.acronym && item.fullName;
-          const displayName =
-            item.kind === "experience"
-              ? item.acronym ?? item.company
-              : item.school;
-
-          return (
-            <article className="card3__entry" key={key}>
-              
-              <div className="card3__timeline">
-                <div className="card3__dot">
-                  {item.logo ? (
-                    <img src={item.logo} alt="" />
-                  ) : (
-                    <i className="bi bi-building" aria-hidden="true" />
-                  )}
-                </div>
-              </div>
-              <div className="card3__body">
-                <div className="card3__period">{item.period}</div>
-                <div className="card3__meta">
-                  {item.kind === "experience" ? (
-                    <>
-                      <div className={`card3__name${hasAcronym ? " has-acronym" : ""}`}>
-                        <span className="card3__company">{displayName}</span>
-                        {hasAcronym && (
-                          <>
-                            <span aria-hidden className="card3__dots">···</span>
-                            <span className="card3__full">{item.fullName}</span>
-                          </>
-                        )}
-                      </div>
-                      <div className="card3__role">{item.role}</div>
-                    </>
-                  ) : (
-                    <>
-                      <div className="card3__company">{item.school}</div>
-                      <div className="card3__role">{item.program}</div>
-                    </>
-                  )}
-                </div>
-                {item.bullets.length > 0 && (
-                  <ul className="card3__bullets">
-                    {item.bullets
-                      .map((b) => b.trim())
-                      .filter(Boolean)
-                      .map((b, i) => (
-                        <li key={`${key}-b-${i}`}>{b}</li>
-                      ))}
-                  </ul>
-                )}
-              </div>
-            </article>
-          );
-        })}
-      </div>
+      <CareerSection id="career-experience" icon="bi-briefcase" title="Experience" list={expEntries} />
+      <CareerSection id="career-education" icon="bi-mortarboard" title="Education" list={educationEntries} />
 
       <div className="card4">
         <i className="bi bi-star"/>
