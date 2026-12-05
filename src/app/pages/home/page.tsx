@@ -180,9 +180,7 @@ const educationEntries: EduEntry[] = [
     school: "University of Melbourne",
     program: "Master of Software Engineering (Artificial Intelligence)",
     period: "2026 – Present",
-    bullets: [
-      "Focused on artificial intelligence, with study spanning how modern AI systems are built, evaluated, and applied within real software engineering workflows.",
-    ],
+    bullets: [],
     logo: "/assets/lg-unimelb.png",
   },
   {
@@ -190,9 +188,7 @@ const educationEntries: EduEntry[] = [
     school: "University of Melbourne",
     program: "Bachelor of Science (Computing & Software Systems)",
     period: "2023 – 2025",
-    bullets: [
-      "Built a strong foundation in core software engineering topics including data structures and algorithms, software modelling and design, full-stack development, mobile applications, and the broader principles used to design reliable, maintainable systems.",
-    ],
+    bullets: [],
     logo: "/assets/lg-unimelb.png",
   },
 ];
