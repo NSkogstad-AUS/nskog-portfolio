@@ -1,0 +1,181 @@
+.drive-card {
+  position: relative;
+  display: block;
+  min-height: 17rem;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-sans);
+  background: #b6a6dc;
+  color: #fff;
+  isolation: isolate;
+}
+
+.drive-card__poster,
+.drive-card__preview,
+.drive-game__poster,
+.drive-game__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+.drive-card__preview { pointer-events: none; }
+
+.drive-card__trigger {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.drive-card__loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-bottom: 4rem;
+  font-size: 0.85rem;
+  color: #26303f;
+}
+
+.drive-card__caption {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 3.5rem 1.5rem 1.5rem;
+  background: linear-gradient(transparent, rgba(18, 29, 43, 0.9));
+}
+
+.drive-card__copy { display: grid; gap: 0.4rem; }
+.drive-card__description { max-width: 30ch; font-size: 0.75rem; line-height: 1.6; }
+
+.drive-card__play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
+  background: #fffaf0;
+  color: #26303f;
+  font-size: 0.8rem;
+  transition: background-color 150ms ease;
+}
+
+.drive-card__play i { font-size: 1.15rem; }
+.drive-card:hover .drive-card__play { background: #ffe3ad; }
+.drive-card:has(.drive-card__trigger:focus-visible) { outline: 3px solid var(--text-strong); outline-offset: 5px; }
+.drive-card__trigger:focus-visible { outline: 3px solid #fffaf0; outline-offset: -5px; }
+
+.drive-game {
+  position: fixed;
+  inset: 20px;
+  width: calc(100% - 40px);
+  height: calc(100dvh - 40px);
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--surface-raised);
+  color: var(--text-strong);
+  transform-origin: top left;
+  box-shadow: 0 24px 80px rgba(10, 18, 32, 0.35);
+}
+
+.drive-game::backdrop { background: rgba(10, 18, 32, 0.65); }
+.drive-game[open]::backdrop { animation: drive-backdrop-in 300ms ease both; }
+.drive-game__shell { display: flex; flex-direction: column; height: 100%; }
+
+.drive-game__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  gap: 1rem;
+  min-height: 60px;
+  padding: 0.5rem 1rem 0.5rem 1.5rem;
+  font-family: var(--font-sans);
+}
+
+.drive-game__header h2 { margin: 0; font-size: 0.9rem; font-weight: 500; }
+.drive-game__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.drive-game__close:hover { background: var(--tag-bg); }
+.drive-game__close:focus-visible,
+.drive-game__status a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.drive-game__stage { position: relative; flex: 1; min-height: 0; background: #b6a6dc; }
+.drive-game__frame { opacity: 0; transition: opacity 250ms ease; }
+.drive-game__frame.is-ready { opacity: 1; }
+.drive-game__status {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2rem;
+  text-align: center;
+  background: rgba(255, 250, 240, 0.9);
+  color: #26303f;
+  font-family: var(--font-sans);
+}
+
+.drive-game__status p { margin: 0; font-size: 1rem; }
+.drive-game__status span,
+.drive-game__status a { font-size: 0.8rem; }
+.drive-game__status a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+
+@keyframes drive-backdrop-in { from { background: transparent; } }
+
+@media (max-width: 640px) {
+  .drive-card__caption { padding: 3rem 1.25rem 1.25rem; gap: 0.75rem; }
+  .drive-card__description { font-size: 0.7rem; }
+  .drive-card__play { padding: 0.5rem 0.75rem; }
+  .drive-game { inset: 8px; width: calc(100% - 16px); height: calc(100dvh - 16px); }
+  .drive-game__header { min-height: 56px; padding: 0.25rem 0.5rem 0.25rem 1rem; }
+  .drive-game__header h2 { font-size: 0.75rem; }
+  .drive-game__close span { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drive-game__frame { transition-duration: 100ms; }
+  .drive-game[open]::backdrop { animation: none; }
+}
