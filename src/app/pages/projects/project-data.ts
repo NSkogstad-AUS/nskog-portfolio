@@ -232,52 +232,6 @@ export const projects: ProjectEntry[] = [
     ],
   },
   {
-    slug: "voxel-renderer",
-    owner: "NSkogstad-AUS",
-    repo: "cpp-voxel-renderer",
-    title: "Voxel Renderer",
-    summary: "GPU-accelerated voxel renderer experimenting with chunk meshing, lighting, and height-map terrain.",
-    customDescription: "Small OpenGL playground that renders voxel chunks and a simple height-map terrain",
-    context:
-      "A personal sandbox to learn modern OpenGL beyond tutorials. I wanted a playful scene with chunked terrain, a responsive camera, and quick knobs to test different lighting setups.",
-    approach:
-      "Built a chunked world with greedy meshing to cut down draw calls, wired a free-look camera, and exposed toggles for wireframes, normals, and sky gradients. A tiny height-map generator seeds the scene so I can focus on rendering tricks instead of worldbuilding.",
-    fallback: {
-      name: "cpp-voxel-renderer",
-      fullName: "NSkogstad-AUS/cpp-voxel-renderer",
-      stars: 1,
-      description: "GPU-accelerated voxel renderer with playful lighting experiments and shader tricks",
-      contributors: [],
-    },
-    images: [
-      {
-        src: "/assets/sh-voxelRenderer.png",
-        alt: "Voxel renderer screenshot",
-      },
-    ],
-    tags: ["c++", "openGL", "GLFW", "GLM", "GLSL", "voxels", "rendering", "engine"],
-    timeline: "2024",
-    role: "Developer  ",
-    stack: ["C++17", "OpenGL", "GLFW", "GLM", "GLSL"],
-    highlights: [
-      "Implemented greedy meshing per chunk to collapse thousands of voxel faces into tight vertex buffers.",
-      "Built a camera + input system with smooth damping to feel closer to a game engine than a demo.",
-      "Added shader hot-reload hooks to quickly iterate on lighting without restarting the app.",
-    ],
-    learnings: [
-      "Profiling early is critical—GPU capture tools exposed silly state changes that were tanking the frame rate.",
-      "Math libraries (GLM) remove friction; it let me focus on rendering ideas instead of vector bookkeeping.",
-      "Simple debug UIs make graphics tinkering sustainable; flipping wireframes on/off saved hours.",
-    ],
-    links: [
-      {
-        label: "GitHub Repo",
-        href: "https://github.com/NSkogstad-AUS/cpp-voxel-renderer",
-        icon: "github",
-      },
-    ],
-  },
-  {
     slug: "nskog-portfolio",
     owner: "NSkogstad-AUS",
     repo: "nskog-portfolio",

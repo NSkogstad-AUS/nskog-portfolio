@@ -565,10 +565,6 @@
   view-transition-name: project-shell-aden-hive;
 }
 
-.card4__project--voxel-renderer {
-  view-transition-name: project-shell-voxel-renderer;
-}
-
 .card4__project--nskog-portfolio {
   view-transition-name: project-shell-nskog-portfolio;
 }
@@ -595,10 +591,6 @@
 
 .project-card--transition-aden-hive {
   view-transition-name: project-card-aden-hive;
-}
-
-.project-card--transition-voxel-renderer {
-  view-transition-name: project-card-voxel-renderer;
 }
 
 .project-card--transition-nskog-portfolio {
