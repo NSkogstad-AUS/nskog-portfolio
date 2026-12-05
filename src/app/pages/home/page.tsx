@@ -879,14 +879,7 @@ export default function HomePage() {
           <RecentCommitsCard username={DEFAULT_GITHUB_USER} />
         </div>
 
-        <div className="card5__button2 card5__button--blog">
-          <p>Still building!</p>
-          <img
-            src="/assets/om-snoopy.PNG"
-            alt="Snoopy meditating"
-            className="card5__snoopy"
-          />
-        </div>
+        <DrivePortfolioCard />
       </div>
 
       <StatusBar time={melbourneTime} />
