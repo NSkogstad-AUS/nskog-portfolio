@@ -2,6 +2,7 @@
 import "./project.css";
 import { Link } from "next-view-transitions";
 import { ProjectCardShowcase } from "./ProjectCardShowcase";
+import { ProjectRepositoryStats, ProjectVideoPreview } from "./ProjectVideoPreview";
 import { projects } from "./project-data";
 import { StatusBar } from "@/app/components/StatusBar";
 
@@ -21,14 +22,16 @@ export default function ProjectsPage() {
             id={project.slug}
           >
             <Link className="card4__project__showcase" href={`/pages/projects/${project.slug}/`}>
-              <ProjectCardShowcase
+              {(project.previewVideo || project.previewImage) ? (
+                <ProjectVideoPreview src={project.previewVideo} image={project.previewImage} poster={project.previewPoster} title={project.title} />
+              ) : <ProjectCardShowcase
                 owner={project.owner}
                 repo={project.repo}
                 customDescription={project.customDescription}
                 fallback={project.fallback}
                 transitionKey={project.slug}
                 disableContributorLinks
-              />
+              />}
             </Link>
             <Link className="card4__project_explain" href={`/pages/projects/${project.slug}/`}>
               <h1>{project.title}</h1>
@@ -41,9 +44,12 @@ export default function ProjectsPage() {
                   </span>
                 ))}
               </div>
-              <span className="card4__cta">
-                Read the notes <i className="bi bi-arrow-up-right" aria-hidden="true" />
-              </span>
+              <div className="card4__footer">
+                <span className="card4__cta">
+                  Read the notes <i className="bi bi-arrow-up-right" aria-hidden="true" />
+                </span>
+                {(project.previewVideo || project.previewImage) && <ProjectRepositoryStats owner={project.owner} repo={project.repo} fallback={project.fallback} />}
+              </div>
             </Link>
           </div>
         ))}

@@ -50,7 +50,7 @@
   background: var(--surface-raised);
   border: 1px solid var(--border-strong);
   border-radius: 8px;
-  font-family: "IBM Plex Mono", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
   overflow: hidden;
   transform: translateY(0);
   transition:
@@ -159,7 +159,7 @@
 .projects-page .card4__project_explain h1 {
   margin: 0;
   color: var(--text-strong);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 20px;
   transition: color 400ms ease;
 }
@@ -167,7 +167,7 @@
 .projects-page .card4__project_explain p {
   margin-top: 0.5rem;
   color: var(--text-strong);
-  font-weight: 200;
+  font-weight: 400;
   font-size: 15px;
   transition: color 400ms ease;
   display: -webkit-box;
@@ -220,7 +220,7 @@
   border-radius: 8px;
   background: var(--surface-contrast);
   border: 1px solid rgba(255, 255, 255, 0.06);
-  font-family: "IBM Plex Mono", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
   transform: none;
   transition: none;
 }
