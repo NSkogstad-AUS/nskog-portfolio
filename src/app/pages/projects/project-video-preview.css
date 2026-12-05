@@ -1,0 +1,106 @@
+.project-video-preview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--surface-contrast);
+}
+
+.project-video-preview video,
+.project-video-preview img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.project-video-preview:has(video)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--border-soft);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.project-repository-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 1rem;
+  margin: 0.45rem 0 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.project-repository-stats > span { display: inline-flex; align-items: center; gap: 0.3rem; }
+.project-repository-stats strong { color: var(--text-strong); font-weight: 600; }
+
+/* Media fills the card; repository-only previews keep their existing frame. */
+.card4__project__showcase:has(> .project-video-preview) {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  min-height: 0;
+  flex: 0 0 auto;
+  border-radius: 0;
+  background: transparent;
+}
+
+.project-detail__header-card:has(> .project-video-preview) {
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* The Projects grid keeps a white inset around media previews. */
+.projects-page .card4__project__showcase:has(> .project-video-preview) {
+  width: calc(100% - 3rem);
+  margin: 1rem auto 0;
+  padding: 0;
+  min-height: 0;
+  flex: 0 0 auto;
+  border-radius: 8px;
+  background: transparent;
+}
+
+.projects-page .card4__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  margin-top: auto;
+  padding-top: 0.35rem;
+}
+
+.projects-page .card4__footer .card4__cta {
+  margin-top: 0;
+  white-space: nowrap;
+}
+
+.projects-page .card4__footer .project-repository-stats {
+  justify-content: flex-end;
+  gap: 0.4rem 0.7rem;
+  margin: 0 0 0 auto;
+  font-size: 0.72rem;
+}
+
+@media (max-width: 640px) {
+  .projects-page .card4__footer { column-gap: 0.5rem; }
+  .projects-page .card4__footer .card4__cta { font-size: 0.8rem; }
+  .projects-page .card4__footer .project-repository-stats {
+    column-gap: 0.5rem;
+    font-size: 0.7rem;
+  }
+}
