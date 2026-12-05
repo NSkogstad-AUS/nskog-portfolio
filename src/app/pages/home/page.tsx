@@ -80,8 +80,6 @@ const expEntries: ExpEntry[] = [
     period: "Jul 2026",
     bullets: [
       "Engineered agentic AI tools to automate bioprocess data analysis and reporting, saving scientists 3–4 hours per report.",
-      "Developed Python/FastAPI services and React interfaces for AI-driven exploration and visualisation in VPS environments.",
-      "Partnered with 30 research and automation teams to translate scientific requirements into scalable analysis workflows.",
       "Delivered company-wide AI reporting tools used by 5,000+ employees to streamline scientific analysis and report creation.",
     ],
     logo: "/assets/lg-csl.jpg",
@@ -93,9 +91,9 @@ const expEntries: ExpEntry[] = [
     period: "Feb 2026 – Present",
     bullets: [
       "Approached directly by CEO to build and ship product features and development.",
-      "Featured in multiple releases as a key contributor.",
+      "Shipped features to Hive, Aden's open-source framework for building and evolving autonomous AI agent systems.",
     ],
-    logo: "/assets/lg-aden.jpg",
+    logo: "/assets/lg-aden.png",
   },
   {
     kind: "experience",
