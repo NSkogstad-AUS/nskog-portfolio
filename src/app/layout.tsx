@@ -6,7 +6,7 @@ import "bootstrap-icons/font/bootstrap-icons.css";
 import { ThemeInitializer } from "./components/ThemeInitialiser";
 
 const siteUrl = process.env.URL ? new URL(process.env.URL) : new URL("http://localhost:3000");
-const thumbnail = "/assets/sc-thumbnail.png";
+const thumbnail = "/assets/og-preview.png";
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
@@ -18,8 +18,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: thumbnail,
-        width: 1200,
-        height: 630,
+        width: 2400,
+        height: 1260,
         alt: "Nicolai's Corner portfolio preview",
       },
     ],

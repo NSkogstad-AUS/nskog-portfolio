@@ -249,7 +249,8 @@
   overflow: hidden;
 }
 
-.card3__panel-content {
+.card3__panel-content,
+.card3__swap {
   display: flex;
   flex-direction: column;
   gap: 2rem;
@@ -1626,4 +1627,88 @@
     gap: 0.25rem;
     font-size: 0.85rem;
   }
+}
+
+/* Experience / Education tabs */
+.card4__tabs {
+  display: flex;
+  align-items: baseline;
+  gap: 1.75rem;
+}
+
+.card4__tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  font-size: 0.7em;
+  opacity: 0.45;
+  filter: grayscale(1);
+  transition: opacity 300ms ease, font-size 300ms ease, filter 300ms ease;
+}
+
+/* underline: solid on active, appears on hover for the other tab */
+.card4__tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.35rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms ease;
+}
+
+.card4__tab:hover,
+.card4__tab:focus-visible {
+  opacity: 0.8;
+  filter: none;
+}
+
+.card4__tab:not(.is-active):hover::after,
+.card4__tab:not(.is-active):focus-visible::after {
+  transform: scaleX(0.4);
+}
+
+.card4__tab.is-active::after {
+  transform: scaleX(1);
+}
+
+.card3__swap {
+  animation: careerFade 350ms ease;
+}
+
+@keyframes careerFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card4__tab,
+  .card4__tab::after { transition: none; }
+  .card3__swap { animation: none; }
+}
+
+.card4__tab.is-active {
+  font-size: 1em;
+  opacity: 1;
+  filter: none;
+  cursor: default;
+}
+
+.card4__tab > .bi {
+  font-size: 150%;
+  color: var(--accent-primary);
+}
+
+.card4__tab p {
+  margin: 0;
 }

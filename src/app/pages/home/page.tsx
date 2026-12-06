@@ -492,20 +492,44 @@ function renderTimelineEntry(item: ExpEntry | EduEntry) {
   );
 }
 
-function CareerSection({ id, icon, title, list }: { id: string; icon: string; title: string; list: (ExpEntry | EduEntry)[] }) {
+type CareerTab = { id: string; icon: string; title: string; list: (ExpEntry | EduEntry)[] };
+
+function CareerSection({ tabs }: { tabs: CareerTab[] }) {
+  const [active, setActive] = useState(0);
   const [expanded, setExpanded] = useState(false);
-  const motion = useCareerMotion({ expanded });
+  const { id, list } = tabs[active];
+  const motion = useCareerMotion({ expanded, contentKey: id });
   const hasMore = list.length > 2;
   const toggle = () => {
     motion.prepareTransition();
     setExpanded(value => !value);
   };
+  const select = (i: number) => {
+    if (i === active) return;
+    motion.prepareTransition();
+    setActive(i);
+    setExpanded(false);
+  };
 
   return (
     <>
       <div className="card4">
-        <i className={`bi ${icon}`} aria-hidden="true" />
-        <p id={`${id}-title`}>{title}</p>
+        <div className="card4__tabs" role="tablist">
+          {tabs.map((t, i) => (
+            <button
+              key={t.id}
+              type="button"
+              role="tab"
+              aria-selected={i === active}
+              aria-controls={id}
+              className={`card4__tab${i === active ? " is-active" : ""}`}
+              onClick={() => select(i)}
+            >
+              <i className={`bi ${t.icon}`} aria-hidden="true" />
+              <p id={`${t.id}-title`}>{t.title}</p>
+            </button>
+          ))}
+        </div>
         {hasMore && (
           <button className="card4__viewall" type="button" aria-expanded={expanded} aria-controls={id} onClick={toggle}>
             <span>{expanded ? "Show less" : "View all"}</span>
@@ -515,22 +539,24 @@ function CareerSection({ id, icon, title, list }: { id: string; icon: string; ti
       </div>
 
     <section className="card3" aria-labelledby={`${id}-title`}>
-      <div id={id} ref={motion.panelRef} className="card3__panel">
+      <div id={id} ref={motion.panelRef} className="card3__panel" role="tabpanel">
         <div ref={motion.contentRef} className="card3__panel-content">
-          {list.slice(0, 2).map(renderTimelineEntry)}
-          {hasMore && (
-            <div className={`card3__disclosure${expanded ? " is-open" : ""}`}>
-              <div ref={motion.previewRef} className={`card3__more${expanded ? " is-open" : ""}`} aria-hidden={!expanded}>
-                <div className="card3__more-inner">
-                  {list.slice(2).map(renderTimelineEntry)}
+          <div key={id} className="card3__swap">
+            {list.slice(0, 2).map(renderTimelineEntry)}
+            {hasMore && (
+              <div className={`card3__disclosure${expanded ? " is-open" : ""}`}>
+                <div ref={motion.previewRef} className={`card3__more${expanded ? " is-open" : ""}`} aria-hidden={!expanded}>
+                  <div className="card3__more-inner">
+                    {list.slice(2).map(renderTimelineEntry)}
+                  </div>
                 </div>
+                <button className="card3__expand" type="button" aria-expanded={expanded} aria-controls={id} onClick={toggle}>
+                  {expanded ? "Show less" : "Expand to see all"}
+                  <i className={`bi bi-chevron-${expanded ? "up" : "down"}`} aria-hidden="true" />
+                </button>
               </div>
-              <button className="card3__expand" type="button" aria-expanded={expanded} aria-controls={id} onClick={toggle}>
-                {expanded ? "Show less" : "Expand to see all"}
-                <i className={`bi bi-chevron-${expanded ? "up" : "down"}`} aria-hidden="true" />
-              </button>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </div>
     </section>
@@ -711,8 +737,12 @@ export default function HomePage() {
         </a>
       </div>
 
-      <CareerSection id="career-experience" icon="bi-briefcase" title="Experience" list={expEntries} />
-      <CareerSection id="career-education" icon="bi-mortarboard" title="Education" list={educationEntries} />
+      <CareerSection
+        tabs={[
+          { id: "career-experience", icon: "bi-briefcase", title: "Experience", list: expEntries },
+          { id: "career-education", icon: "bi-mortarboard", title: "Education", list: educationEntries },
+        ]}
+      />
 
       <div className="card4">
         <i className="bi bi-star"/>

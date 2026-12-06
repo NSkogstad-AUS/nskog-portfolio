@@ -4,9 +4,11 @@ import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
 
 type CareerMotionOptions = {
   expanded: boolean;
+  /** Changing this (e.g. switching tabs) also animates the panel height. */
+  contentKey?: string;
 };
 
-export function useCareerMotion({ expanded }: CareerMotionOptions) {
+export function useCareerMotion({ expanded, contentKey }: CareerMotionOptions) {
   const panelRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const previewRef = useRef<HTMLDivElement>(null);
@@ -38,7 +40,7 @@ export function useCareerMotion({ expanded }: CareerMotionOptions) {
       });
       animationsRef.current.push(animation);
     }
-  }, [expanded]);
+  }, [expanded, contentKey]);
 
   useLayoutEffect(() => {
     const entries = previewRef.current?.querySelectorAll<HTMLElement>(".card3__entry");
@@ -55,7 +57,7 @@ export function useCareerMotion({ expanded }: CareerMotionOptions) {
     }, { rootMargin: "0px 0px -32px 0px", threshold: 0.05 });
     entries.forEach(entry => { entry.dataset.reveal = "pending"; observer.observe(entry); });
     return () => observer.disconnect();
-  }, [expanded]);
+  }, [expanded, contentKey]);
 
   useEffect(() => () => {
     animationsRef.current.forEach(animation => animation.cancel());
