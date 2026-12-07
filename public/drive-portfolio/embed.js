@@ -1,12 +1,7 @@
-// The standalone build stays untouched; this adapter supplies its card preview and embed lifecycle.
+// The standalone build stays untouched; this adapter supplies its embed lifecycle.
 const mode = new URLSearchParams(location.search).get('embed');
-if (window.parent !== window && (mode === 'preview' || mode === 'play')) {
+if (window.parent !== window && mode === 'play') {
   const send = (type, extra = {}) => parent.postMessage({ type, ...extra }, location.origin);
-  if (mode === 'preview') {
-    const style = document.createElement('style');
-    style.textContent = 'body > :not(#scene) { display: none !important; }';
-    document.head.append(style);
-  }
   const deadline = performance.now() + 40_000;
   function waitForScene() {
     const game = window.__game;
@@ -16,18 +11,7 @@ if (window.parent !== window && (mode === 'preview' || mode === 'play')) {
       requestAnimationFrame(waitForScene);
       return;
     }
-    if (mode === 'preview') {
-      // Read the drawing buffer immediately after a render, before WebGL clears it.
-      requestAnimationFrame(() => {
-        try {
-          game.view.render();
-          const image = document.getElementById('scene').toDataURL('image/webp', 0.85);
-          send('drive-preview', { image });
-        } catch { send('drive-error'); }
-      });
-    } else {
-      send('drive-ready');
-    }
+    send('drive-ready');
   }
   requestAnimationFrame(waitForScene);
   addEventListener('keydown', event => {

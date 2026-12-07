@@ -6,38 +6,16 @@ import "./drive-portfolio-card.css";
 export function DrivePortfolioCard() {
   const cardRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const previewRef = useRef<HTMLIFrameElement>(null);
   const gameRef = useRef<HTMLIFrameElement>(null);
   const animationRef = useRef<Animation | null>(null);
   const closingRef = useRef(false);
-  const [visible, setVisible] = useState(false);
-  const [poster, setPoster] = useState<string | null>(null);
-  const [previewFailed, setPreviewFailed] = useState(false);
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    const card = cardRef.current;
-    if (!card) return;
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), {
-      rootMargin: "120px",
-    });
-    observer.observe(card);
-    return () => observer.disconnect();
-  }, []);
-
-  // Capture the real scene once, then release its WebGL context until someone plays.
-  useEffect(() => {
     const receive = (event: MessageEvent) => {
       if (event.origin !== window.location.origin || !event.data) return;
-      if (event.source === previewRef.current?.contentWindow) {
-        if (event.data.type === "drive-preview" && typeof event.data.image === "string" &&
-          event.data.image.startsWith("data:image/webp;base64,") && event.data.image.length < 2_000_000) {
-          setPoster(event.data.image);
-        }
-        if (event.data.type === "drive-error") setPreviewFailed(true);
-      }
       if (event.source === gameRef.current?.contentWindow) {
         if (event.data.type === "drive-ready") { setReady(true); setFailed(false); }
         if (event.data.type === "drive-error") setFailed(true);
@@ -62,12 +40,6 @@ export function DrivePortfolioCard() {
     const timeout = window.setTimeout(() => setFailed(true), 45_000);
     return () => window.clearTimeout(timeout);
   }, [open, ready]);
-
-  useEffect(() => {
-    if (!visible || poster || previewFailed || open) return;
-    const timeout = window.setTimeout(() => setPreviewFailed(true), 45_000);
-    return () => window.clearTimeout(timeout);
-  }, [visible, poster, previewFailed, open]);
 
   useEffect(() => {
     return () => { animationRef.current?.cancel(); };
@@ -125,18 +97,20 @@ export function DrivePortfolioCard() {
   return (
     <>
       <div className="card5__button2 drive-card">
-        {poster && <img className="drive-card__poster" src={poster} alt="" />}
-        {!poster && <span className="drive-card__loading">{previewFailed ? "3D portfolio" : "Loading island preview…"}</span>}
-        {visible && !poster && !previewFailed && !open && (
-          <iframe
-            ref={previewRef}
-            className="drive-card__preview"
-            src="/drive-portfolio/?embed=preview"
-            title="Island preview"
-            tabIndex={-1}
-            aria-hidden="true"
-          />
-        )}
+        {/* Pre-recorded orbit of the intro camera: no WebGL until someone plays. */}
+        <video
+          className="drive-card__poster"
+          src="/assets/drive-portfolio.mp4"
+          poster="/assets/drive-portfolio-poster.jpg"
+          autoPlay
+          loop
+          muted
+          playsInline
+          disablePictureInPicture
+          disableRemotePlayback
+          tabIndex={-1}
+          aria-hidden="true"
+        />
         <button
           ref={cardRef}
           className="drive-card__trigger"
@@ -176,7 +150,7 @@ export function DrivePortfolioCard() {
             </button>
           </header>
           <div className="drive-game__stage" aria-busy={open && !ready && !failed}>
-            {poster && <img className="drive-game__poster" src={poster} alt="" />}
+            <img className="drive-game__poster" src="/assets/drive-portfolio-poster.jpg" alt="" />
             {open && (
               <iframe
                 ref={gameRef}

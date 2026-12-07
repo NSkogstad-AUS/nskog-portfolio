@@ -13,7 +13,6 @@
 }
 
 .drive-card__poster,
-.drive-card__preview,
 .drive-game__poster,
 .drive-game__frame {
   position: absolute;
@@ -23,8 +22,6 @@
   border: 0;
   object-fit: cover;
 }
-
-.drive-card__preview { pointer-events: none; }
 
 .drive-card__trigger {
   position: absolute;
@@ -39,16 +36,6 @@
   font: inherit;
   text-align: left;
   cursor: pointer;
-}
-
-.drive-card__loading {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding-bottom: 4rem;
-  font-size: 0.85rem;
-  color: #26303f;
 }
 
 .drive-card__caption {
