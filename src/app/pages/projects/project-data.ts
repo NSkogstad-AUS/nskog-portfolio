@@ -93,6 +93,42 @@ export const projects: ProjectEntry[] = [
     ],
   },
   {
+    slug: "multi-domain-theater",
+    owner: "NSkogstad-AUS",
+    repo: "multi-domain-theater-rts",
+    title: "Multi-Domain Theater",
+    summary: "Real-time air, sea, underwater and ground simulation with a Rust engine and an interactive 3D map.",
+    customDescription:
+      "Multi-domain RTS simulation with a Rust physics engine and a Three.js console over real terrain and city data.",
+    previewVideo: "/assets/pm-theater.mp4",
+    previewPoster: "/assets/pm-theater-poster.jpg",
+    context:
+      "A real-time simulation where air, surface, underwater and ground units share one clock and move across a 1,000 km theater built from real terrain. You can command units, speed up time, and zoom from a regional view down to individual city buildings.",
+    approach:
+      "A Rust server runs the fixed-step physics and streams world state over WebSockets to a React and Three.js console. Each domain has its own motion model, with wind, current and sea state. The map combines NOAA elevation data with OpenStreetMap and Overture buildings, streamed in tiles as the camera moves, and everything runs locally with no map API. All units and exercises are fictional.",
+    fallback: {
+      name: "multi-domain-theater-rts",
+      fullName: "NSkogstad-AUS/multi-domain-theater-rts",
+      stars: 0,
+      description: "Multi-domain RTS simulation with a Rust engine and a Three.js console.",
+      contributors: [],
+    },
+    tags: ["Rust", "Three.js", "Simulation", "WebSockets"],
+    timeline: "2026",
+    role: "Software Engineer",
+    stack: ["Rust", "TypeScript", "React", "Three.js", "Tokio", "Axum", "WebSockets"],
+    highlights: [
+      "Four-domain physics: fixed-wing and rotary flight, ships, submarines and ground vehicles run in one fixed-step engine.",
+      "City-scale map: 2.2 million mapped buildings stream in by detail level as you zoom.",
+      "Road routing: ground orders plan along a road graph of 6.8 million edges, built from OpenStreetMap.",
+      "Weather and replay: satellite cloud layers follow the simulation clock, and past runs can be recorded and replayed.",
+    ],
+    learnings: [],
+    links: [
+      { label: "GitHub Repo", href: "https://github.com/NSkogstad-AUS/multi-domain-theater-rts", icon: "github" },
+    ],
+  },
+  {
     slug: "nori-website",
     owner: "NSkogstad-AUS",
     repo: "nori-website",
